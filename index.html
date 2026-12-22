@@ -1,64 +1,331 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moaz Mohamed | Portfolio</title>
-<style>
-body {font-family: Arial; margin:0; background:#0f172a; color:white;}
-header {text-align:center; padding:40px; background:#1e293b;}
-section {padding:30px;}
-.card {background:#1e293b; padding:20px; margin:10px 0; border-radius:12px;}
-button {padding:10px 20px; border:none; border-radius:8px; background:#38bdf8; cursor:pointer;}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moaz Mohamed · Early-career developer, web &amp; AI</title>
+<meta name="description" content="Portfolio of Moaz Mohamed, an early-career developer studying HTML, CSS, JavaScript, C++ and Python, and working with AI tools and prompt engineering.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080d17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moaz Mohamed · Early-career developer, web &amp; AI">
+<meta property="og:description" content="I build for the web with HTML, CSS and JavaScript, study C++ and Python, and use AI tools and careful prompts to get real things built.">
+<meta property="og:image" content="https://mouza5616-sys.github.io/portfolio/portrait.jpg">
+<meta property="og:url" content="https://mouza5616-sys.github.io/portfolio/">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="avatar.jpg">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-<h1>Moaz Mohamed</h1>
-<p>AI Developer | Web Developer | Prompt Engineer</p>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Moaz Mohamed, back to top">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">Moaz Mohamed</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
-<section>
-<h2>About Me</h2>
-<div class="card">
-<p>I am a passionate developer specializing in JavaScript, AI tools, and building smart applications. I love solving problems and creating innovative solutions.</p>
-</div>
-</section>
+<main id="main">
 
-<section>
-<h2>Skills</h2>
-<div class="card">
-<ul>
-<li>JavaScript</li>
-<li>HTML & CSS</li>
-<li>AI & Prompt Engineering</li>
-<li>Problem Solving</li>
-</ul>
-</div>
-</section>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Early-career developer · Web &amp; AI</p>
+        <h1>Moaz Mohamed</h1>
+        <p class="lede">
+          I build for the web with HTML, CSS and JavaScript, study C++ and Python,
+          and use AI tools and careful prompts to turn ideas into pages that actually work.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">See the projects</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
 
-<section>
-<h2>Projects</h2>
-<div class="card">
-<p>Built multiple web apps and AI-powered tools using modern technologies.</p>
-</div>
-  <div class="card">
-<p>Automation Tool (AI scripts)</p>
-</div>
-</section>
+      <figure class="portrait">
+        <img src="portrait.jpg" width="800" height="1000"
+             alt="Moaz Mohamed standing by a lake at night, wearing a denim jacket."
+             fetchpriority="high" decoding="sync">
+      </figure>
+    </div>
+  </section>
 
-<section>
-<h2>Contact</h2>
-<div class="card">
-<p>Email:mouza5616@gmail.com</p>
-<button onclick="copy('mouza5616@gmail.com')">Contact Me</button>
-<div class="card">
-<p>phone number:01018163441</p>
-<button onclick="copy('')">Contact Me</button> 
-</div>
-</section>
+  <section class="section" id="about">
+    <div class="wrap">
+      <p class="section-label">01 · About</p>
+      <h2 class="section-title">Learning in public, building as I go</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm an early-career developer. I like taking a problem apart and getting to something
+            that works, then making it work on a phone as well as a laptop.
+          </p>
+          <p>
+            I've studied HTML and CSS, C++, and C++ Advanced, and I'm studying Python now:
+            I'm currently taking Python OOP. I have experience in programming, in working with
+            AI, and in writing prompts.
+          </p>
+          <p>
+            Most of what I make is small and real: an Arabic-language furniture storefront, and
+            a handful of web apps and pages. I use AI tools as part of how I work, and I'd rather
+            finish a working page than describe one.
+          </p>
+        </div>
 
+        <div class="about-side">
+          <div class="about-id">
+            <img class="about-avatar" src="avatar.jpg" width="240" height="240"
+                 alt="Moaz Mohamed" loading="lazy" decoding="async">
+            <div class="about-id-text">
+              <p class="about-id-name">Moaz Mohamed</p>
+              <p class="about-id-role">Early-career developer · Web &amp; AI</p>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <div class="side-group">
+              <h3 class="side-title">Languages</h3>
+              <dl class="lang-list">
+                <div><dt>Arabic</dt><dd>Very good</dd></div>
+                <div><dt>English</dt><dd>Intermediate</dd></div>
+                <div><dt>German</dt><dd>A little</dd></div>
+              </dl>
+            </div>
+
+            <div class="side-group">
+              <h3 class="side-title">Right now</h3>
+              <ul class="hero-list">
+                <li>
+                  <span class="dot" aria-hidden="true"></span>
+                  <span><strong>Studying</strong> Python OOP</span>
+                </li>
+                <li>
+                  <span class="dot" aria-hidden="true"></span>
+                  <span><strong>Studied</strong> HTML, CSS, C++ and C++ Advanced</span>
+                </li>
+                <li>
+                  <span class="dot" aria-hidden="true"></span>
+                  <span><strong>Built</strong> an Arabic furniture storefront</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <p class="section-label">02 · Projects</p>
+      <h2 class="section-title">Things I've actually built</h2>
+      <p class="section-lede">
+        Small projects, described the way they are. More get added as they exist.
+      </p>
+
+      <div class="project-grid">
+
+        <article class="project">
+          <div class="project-head">
+            <span class="project-index">01</span>
+            <span class="project-kind">Storefront</span>
+          </div>
+          <h3 class="project-title">
+            Borssa
+            <span class="project-ar" lang="ar" dir="rtl">بورصة للمفروشات</span>
+          </h3>
+          <p class="project-text">
+            An Arabic, right-to-left storefront for a furniture shop: product catalogue,
+            bridal sets, size and material guides, FAQ and order confirmation over WhatsApp.
+            Hand-built with HTML, CSS and JavaScript.
+          </p>
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>RTL Arabic</li>
+          </ul>
+          <a class="project-link" href="https://github.com/mouza5616-sys/borssa" target="_blank" rel="noopener">
+            Code on GitHub
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+
+        <article class="project project-placeholder">
+          <div class="project-head">
+            <span class="project-index">02</span>
+            <span class="project-kind">In progress</span>
+          </div>
+          <h3 class="project-title">booking-saas</h3>
+          <p class="project-text">
+            An in-progress booking SaaS project. The repository is public but still empty,
+            so there is no demo to link yet.
+          </p>
+          <a class="project-link" href="https://github.com/mouza5616-sys/booking-saas" target="_blank" rel="noopener">
+            Code on GitHub
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <span class="project-index">03</span>
+            <span class="project-kind">This site</span>
+          </div>
+          <h3 class="project-title">Portfolio</h3>
+          <p class="project-text">
+            The page you're reading: one static page, no framework, no build step. Hand-written
+            HTML, CSS and a few lines of JavaScript for the scroll and copy details.
+          </p>
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Static</li>
+          </ul>
+          <div class="project-links">
+            <a class="project-link" href="https://mouza5616-sys.github.io/portfolio/" target="_blank" rel="noopener">
+              Live site
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="project-link" href="https://github.com/mouza5616-sys/portfolio" target="_blank" rel="noopener">
+              Code
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!--
+          To add a project (Mostaql, another repo, anything else):
+          copy one <article class="project"> ... </article> block above, paste it here,
+          and change the index number, the kind label, the title, the text, the tags
+          and the link. The grid lays out the new card by itself, no CSS change needed.
+        -->
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <p class="section-label">03 · Skills</p>
+      <h2 class="section-title">What I've studied and what I use</h2>
+      <p class="section-lede">
+        Listed plainly: everything here is something I've studied or work with.
+      </p>
+
+      <div class="skill-grid">
+        <div class="skill-card">
+          <h3>Web</h3>
+          <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <p class="skill-note">Every project on this page is built with them.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Programming</h3>
+          <ul>
+            <li>Programming and problem solving</li>
+            <li>C++</li>
+            <li>C++ Advanced</li>
+            <li>Python</li>
+            <li>Python OOP <span class="tag-inline">in progress</span></li>
+          </ul>
+          <p class="skill-note">Studied, and still practising.</p>
+        </div>
+        <div class="skill-card">
+          <h3>AI &amp; prompts</h3>
+          <ul>
+            <li>Working with AI tools</li>
+            <li>Prompt writing</li>
+          </ul>
+          <p class="skill-note">Used in how I build and how I study.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-contact" id="contact">
+    <div class="wrap">
+      <p class="section-label">04 · Contact</p>
+      <h2 class="section-title">Say hello</h2>
+      <p class="section-lede">
+        Email is the fastest way to reach me. Phone works too.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <p class="contact-label">Email</p>
+          <a class="contact-value" href="mailto:mouza5616@gmail.com">mouza5616@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy="mouza5616@gmail.com">Copy email</button>
+        </div>
+
+        <div class="contact-card">
+          <p class="contact-label">Phone</p>
+          <a class="contact-value" href="tel:+201018163441">+20 101 816 3441</a>
+          <button class="copy-btn" type="button" data-copy="+201018163441">Copy number</button>
+        </div>
+      </div>
+
+      <div class="contact-links">
+        <p class="contact-label">Elsewhere</p>
+        <ul>
+          <li>
+            <a href="https://github.com/mouza5616-sys" target="_blank" rel="noopener" data-label="GitHub">
+              GitHub
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <!-- Profile URLs live only here. Facebook and YouTube are the ones the footer copies. -->
+          <li>
+            <a href="https://mostaql.com/u/Moon_Light1" target="_blank" rel="noopener" data-label="Mostaql">
+              Mostaql
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/share/1EU5436Crc/" target="_blank" rel="noopener"
+               data-social="facebook" data-label="Facebook">
+              Facebook
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@mozamodyandzooma3666" target="_blank" rel="noopener"
+               data-social="youtube" data-label="YouTube">
+              YouTube
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Moaz Mohamed</p>
+    <div class="footer-social" data-social-slot aria-label="Social links"></div>
+    <p>Built by hand with HTML, CSS and a little JavaScript.</p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
 </body>
 </html>
-https://mouza5616-sys.github.io/portfolio
