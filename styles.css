@@ -728,6 +728,14 @@ html.js .reveal.is-visible {
   .actions { margin-top: 26px; }
   .btn { width: 100%; }
   .footer-inner { flex-direction: column; }
+  /* Six social links: three across, two even rows, instead of five-and-a-stray. */
+  .footer-social {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 12px 20px;
+    text-align: center;
+  }
 }
 
 @media (max-width: 560px) {
