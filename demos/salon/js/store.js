@@ -140,7 +140,7 @@ $("mWa").onclick=function(){
   var msg="طلب من "+C.shopName+":\n"+current.name+
     ($("mSize").value?"\nالمقاس: "+$("mSize").value:"")+
     ($("mColor").value?"\nاللون: "+$("mColor").value:"")+
-    "\nالكمية: "+$("mQty").value+"\nالإجمالي: "+money(current.price*(Math.min(99,Math.max(1,+$("mQty").value||1))));
+    "\nالكمية: "+$("mQty").value+"\nالإجمالي: "+money(current.price*(Math.min(99,Math.max(1,+$("mQty").value||1))))+"\n⚠️ الأسعار والإجمالي للمراجعة فقط — المحل يراجع السعر والخصم والشحن ويؤكد الإجمالي النهائي قبل تأكيد الطلب.";
   window.open("https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent(msg),"_blank","noopener");
 };
 $("modalClose").onclick=function(){$("modal").hidden=true};
@@ -178,7 +178,7 @@ $("checkout").addEventListener("submit",function(e){
     lines.push("• "+p.name+([i.size,i.color].filter(Boolean).length?" ("+[i.size,i.color].filter(Boolean).join("، ")+")":"")+" × "+i.qty+" = "+money(p.price*i.qty))});
   lines.push("—","المجموع الفرعي: "+money(t.sub));
   if(t.disc)lines.push("الخصم ("+couponCode+"): −"+money(t.disc));
-  lines.push("الشحن: "+(t.ship?money(t.ship):"مجاني"),"الإجمالي: "+money(t.grand),"الدفع عند الاستلام");
+  lines.push("الشحن: "+(t.ship?money(t.ship):"مجاني"),"الإجمالي: "+money(t.grand),"الدفع عند الاستلام","⚠️ الأسعار والإجمالي للمراجعة فقط — المحل يراجع السعر والخصم والشحن ويؤكد الإجمالي النهائي قبل تأكيد الطلب.");
   var w=window.open("https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
   if(w){cart=[];couponCode=null;save(NS+"cart",cart);render();renderCart();$("drawer").hidden=true}
   else{$("formErr").textContent="المتصفح حظر نافذة واتساب — اسمح بالنوافذ المنبثقة وحاول تاني. سلتك محفوظة."}
