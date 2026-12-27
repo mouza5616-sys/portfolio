@@ -62,7 +62,7 @@ window.STORE_CONFIG = {
         "30 مل"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1620756236308-65c3ef5d25f7?auto=format&fit=crop&w=800&q=80",
+      "image": "https://images.unsplash.com/photo-1631730359585-38a4935cbec4?auto=format&fit=crop&w=800&q=80",
       "featured": true
     },
     {
@@ -121,7 +121,7 @@ window.STORE_CONFIG = {
         "نعناع",
         "تبييض"
       ],
-      "image": "https://images.unsplash.com/photo-1559591937-abc3a5d51d5d?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80"
     },
     {
       "id": 7,

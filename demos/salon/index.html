@@ -3,93 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>صالون وحجز مواعيد — قالب حجز واتساب (تجريبي)</title>
-<meta name="description" content="صالون وحجز مواعيد — قالب حجز واتساب (تجريبي) — عربي RTL بطلب واتساب وسلة وكوبونات">
+<title>صالون — قالب متجر وطلب واتساب احترافي (تجريبي)</title>
+<meta name="description" content="قالب صالون عربي RTL احترافي: خدمات وحجز مواعيد بصور وأقسام، سلة، كوبونات، وطلب واتساب بفاتورة جاهزة (بيانات تجريبية).">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="صالون — قالب متجر وطلب واتساب (تجريبي)">
+<meta property="og:description" content="خدمات وحجز مواعيد — اطلب واتساب بفاتورة جاهزة. بيانات تجريبية للعرض.">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="صالون — قالب متجر وطلب واتساب (تجريبي)">
+<meta name="twitter:description" content="خدمات وحجز مواعيد — اطلب واتساب. بيانات تجريبية.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#products">تخطي إلى المنتجات</a>
+<div class="announce">🎁 عرض تجريبي: كود DEMO10 خصم 10% — نسخة عرض، البيانات وهمية</div>
 <header class="header">
   <div class="container header-in">
     <div class="logo" id="shopName">متجر</div>
-    <nav class="nav"><a href="#products">الخدمات</a><a href="#about">عن المتجر</a></nav>
+    <nav class="nav" aria-label="التنقل الرئيسي"><a href="#products">المنتجات</a><a href="#how">إزاي تطلب</a><a href="#faq">أسئلة شائعة</a><a href="#about">عن المتجر</a></nav>
     <div class="header-actions">
       <button id="favBtn" aria-label="المفضلة">♥ <span id="favCount">0</span></button>
-      <button id="cartBtn" aria-label="السلة">🛒 <span id="cartCount">0</span></button>
+      <button id="cartBtn" aria-label="سلة التسوق">🛒 <span id="cartCount">0</span></button>
     </div>
   </div>
 </header>
 
-<section class="hero container">
-  <h1 id="heroTitle">أهلًا بك</h1>
-  <p id="heroTagline"></p>
-  <p class="demo-note">نسخة تجريبية للعرض فقط — الاسم والمنتجات والأسعار وهمية وتُستبدل ببيانات العميل من ملف الإعدادات.</p>
-  <a class="btn primary" href="#products">تصفح الخدمات</a>
+<section class="hero">
+  <div class="container hero-in">
+    <div>
+      <span class="eyebrow">منيو إلكتروني + طلب واتساب</span>
+      <h1 id="heroTitle">أهلًا بك</h1>
+      <p class="lead" id="heroTagline"></p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#products">تصفح المنتجات ↓</a>
+        <a class="btn ghost" id="heroWa" target="_blank" rel="noopener noreferrer">💬 اطلب واتساب</a>
+      </div>
+      <div class="hero-stats"><div><b>+8</b><span>منتج</span></div><div><b>30 د</b><span>متوسط التوصيل (تجريبي)</span></div><div><b>4.8★</b><span>تقييم العملاء (تجريبي)</span></div></div>
+      <p class="demo-note">نسخة تجريبية للعرض فقط — الاسم والمنتجات والأسعار والتقييمات وهمية وتُستبدل ببيانات العميل من ملف الإعدادات.</p>
+    </div>
+    <div class="hero-media"><img id="heroImg" alt="" fetchpriority="high"></div>
+  </div>
 </section>
 
-<section class="benefits container">
-  <div>حجز واتساب</div><div>مواعيد مرنة</div><div>أسعار واضحة</div><div>بدون انتظار</div>
-</section>
+<section class="benefits container" aria-label="مميزات المتجر"><div class="reveal"><span class="ic" aria-hidden="true">🛵</span><div><b>توصيل سريع</b><span>مناطق توصيل وأسعار واضحة قبل الطلب</span></div></div><div class="reveal"><span class="ic" aria-hidden="true">💵</span><div><b>دفع عند الاستلام</b><span>كاش أو تحويل، زي ما تحب</span></div></div><div class="reveal"><span class="ic" aria-hidden="true">✨</span><div><b>جودة مضمونة</b><span>منتجات مختارة بعناية</span></div></div><div class="reveal"><span class="ic" aria-hidden="true">💬</span><div><b>طلب واتساب</b><span>فاتورة كاملة توصلك في رسالة واحدة</span></div></div></section>
 
 <main id="products" class="container">
+  <div class="section-head reveal"><h2>المنتجات</h2><p>اختار، ضيف للسلة، واطلب واتساب بفاتورة جاهزة</p></div>
   <div class="toolbar">
     <input id="search" type="search" placeholder="ابحث عن خدمة…" aria-label="بحث">
     <select id="category" aria-label="القسم"></select>
     <select id="sort" aria-label="الترتيب">
-      <option value="featured">الأكثر تميزًا</option>
+      <option value="featured">الأكثر طلبًا</option>
       <option value="price-asc">السعر: من الأقل</option>
       <option value="price-desc">السعر: من الأعلى</option>
       <option value="discount">أكبر خصم</option>
     </select>
   </div>
-  <p id="resultCount" class="muted"></p>
+  <div class="chips" id="chips" role="group" aria-label="فلترة بالأقسام"></div>
+  <p id="resultCount" class="muted" aria-live="polite"></p>
   <div id="grid" class="grid"></div>
-  <p id="empty" class="empty" hidden>لا توجد نتائج مطابقة.</p>
+  <p id="empty" class="empty" hidden>لا توجد نتائج مطابقة — جرّب كلمة بحث تانية.</p>
 </main>
 
-<section id="about" class="container about">
-  <h2>عن المتجر</h2>
-  <p>اكتب هنا نبذة الصالون ومواعيد العمل والعنوان. الحجز بيتم واتساب: اختار الخدمة واليوم والميعاد المفضل.</p>
+<section id="how" class="container">
+  <div class="section-head reveal"><h2>إزاي تطلب؟</h2><p>3 خطوات بس وطلبك يوصلنا واتساب</p></div>
+  <div class="steps"><div class="step reveal"><div class="n">1</div><b>اختار منتجك</b><p>تصفح المنتجات واختار الاختيارات</p></div><div class="step reveal"><div class="n">2</div><b>أكد طلبك</b><p>راجع السلة واكتب اسمك وعنوانك</p></div><div class="step reveal"><div class="n">3</div><b>استلم طلبك</b><p>الطلب بيوصلك واتساب بفاتورة كاملة</p></div></div>
 </section>
 
-<footer class="footer"><div class="container"><span id="footerName"></span> — جميع الحقوق محفوظة</div></footer>
+<section class="container"><div class="trust reveal">
+  <h2>اطلب وانت مطمن</h2>
+  <p>كل حاجة واضحة قبل ما تأكد: السعر، الخصم، وسعر التوصيل — والدفع عند الاستلام.</p>
+  <div class="trust-grid"><div><b>توصيل لمناطق محددة</b>أسعار توصيل معلنة لكل منطقة، وشحن مجاني فوق مبلغ تحدده.</div><div><b>دفع عند الاستلام</b>مفيش دفع مقدم — ادفع لما طلبك يوصلك.</div><div><b>طلب منظم</b>كل طلب بيوصلك بفاتورة: الأصناف والأحجام والإضافات والإجمالي.</div></div>
+</div></section>
 
-<!-- Quick view -->
-<div id="modal" class="modal" hidden role="dialog" aria-modal="true">
+<section class="container">
+  <div class="section-head reveal"><h2>آراء العملاء</h2><p>آراء تجريبية للعرض — تُستبدل بآراء حقيقية عند العميل</p></div>
+  <div class="reviews"><article class="review reveal"><div class="stars" aria-label="5 من 5">★★★★★</div><p>«الطلب كان سهل جدًا من الموبايل ووصل في ميعاده.»</p><footer>عميل تجريبي — مدينتي</footer></article><article class="review reveal"><div class="stars" aria-label="5 من 5">★★★★★</div><p>«أحلى حاجة إن الفاتورة واضحة قبل ما أأكد.»</p><footer>عميلة تجريبية — التجمع</footer></article><article class="review reveal"><div class="stars" aria-label="5 من 5">★★★★★</div><p>«المنتجات منظمة والصور واضحة.»</p><footer>عميل تجريبي — الرحاب</footer></article></div>
+</section>
+
+<section id="faq" class="container">
+  <div class="section-head reveal"><h2>أسئلة شائعة</h2></div>
+  <div class="faq"><details><summary>إزاي أطلب؟</summary><p>اختار المنتجات، ضيفها للسلة، واكتب اسمك ورقمك وعنوانك — الطلب هيتبعت واتساب بفاتورة كاملة.</p></details><details><summary>الدفع إزاي؟</summary><p>عند الاستلام كاش، أو تحويل فودافون كاش/إنستاباي حسب ما يتفق عليه المتجر.</p></details><details><summary>التوصيل بياخد وقت قد إيه؟</summary><p>حسب منطقتك ووقت الطلب، والمتجر بيأكد معاك على واتساب بعد استلام الطلب.</p></details></div>
+</section>
+
+<section id="about" class="container about reveal">
+  <h2>عن المتجر</h2>
+  <p>اكتب هنا نبذة متجرك ومواعيد العمل ومناطق التوصيل — النص ده بيتعدل من ملف الصفحة، والمنتجات والأسعار من ملف الإعدادات.</p>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3 id="footerName"></h3><p>طلب واتساب بفاتورة جاهزة ودفع عند الاستلام.</p></div>
+      <div><h3>روابط سريعة</h3><a href="#products">المنتجات</a><a href="#how">إزاي تطلب</a><a href="#faq">أسئلة شائعة</a></div>
+      <div><h3>تواصل معانا</h3><a id="footerWa" target="_blank" rel="noopener noreferrer">💬 واتساب</a><a href="#about">عن المتجر</a></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> <span id="footerName2"></span> — جميع الحقوق محفوظة · نسخة تجريبية للعرض</div>
+  </div>
+</footer>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="modal-card">
     <button class="close" id="modalClose" aria-label="إغلاق">×</button>
     <img id="mImg" alt="">
     <h3 id="mName"></h3><p id="mPrice" class="price"></p>
-    <label>المدة <select id="mSize"></select></label>
-    <label>اختيارات <select id="mColor"></select></label>
+    <label>الحجم <select id="mSize"></select></label>
+    <label>إضافات <select id="mColor"></select></label>
     <label>الكمية <input id="mQty" type="number" min="1" max="99" value="1"></label>
-    <div class="row"><button class="btn primary" id="mAdd">أضف للحجز</button><button class="btn wa" id="mWa">احجز واتساب</button></div>
+    <div class="row"><button class="btn primary" id="mAdd">أضف للسلة</button><button class="btn wa" id="mWa">اطلب واتساب</button></div>
   </div>
 </div>
 
-<!-- Cart drawer -->
-<aside id="drawer" class="drawer" hidden aria-label="حجزك">
+<aside id="drawer" class="drawer" hidden aria-label="سلة التسوق">
   <button class="close" id="drawerClose" aria-label="إغلاق">×</button>
-  <h3>حجزك</h3>
+  <h3>🛒 سلة التسوق</h3>
   <div id="cartItems"></div>
-  <div class="coupon row"><input id="coupon" placeholder="كود الخصم"><button class="btn" id="applyCoupon">تطبيق</button></div>
-  <p id="couponMsg" class="muted"></p>
-  <label>مكان الخدمة <select id="gov"></select></label>
+  <div class="ship-progress" id="shipProgress" hidden><span id="shipMsg"></span><div class="bar"><div class="fill" id="shipFill"></div></div></div>
+  <div class="coupon row"><input id="coupon" placeholder="كود الخصم (جرّب DEMO10)" aria-label="كود الخصم"><button class="btn" id="applyCoupon">تطبيق</button></div>
+  <p id="couponMsg" class="muted" aria-live="polite"></p>
+  <label>منطقة التوصيل / المحافظة <select id="gov"></select></label>
   <div class="totals">
-    <p>المجموع الفرعي: <b id="subTotal">0</b></p>
-    <p>الخصم: <b id="discount">0</b></p>
-    <p>الشحن: <b id="shipping">0</b></p>
-    <p class="grand">الإجمالي: <b id="grandTotal">0</b></p>
+    <p><span>المجموع الفرعي</span><b id="subTotal">0</b></p>
+    <p><span>الخصم</span><b id="discount">0</b></p>
+    <p><span>الشحن</span><b id="shipping">0</b></p>
+    <p class="grand"><span>الإجمالي</span><b id="grandTotal">0</b></p>
   </div>
   <form id="checkout">
-    <input id="cName" required placeholder="الاسم الكامل">
-    <input id="cPhone" required inputmode="tel" placeholder="رقم الهاتف (واتساب)">
-    <input id="cAddress" required placeholder="اليوم والميعاد المفضل + العنوان لو خدمة منزلية">
-    <p id="formErr" class="err"></p>
-    <button class="btn wa big" type="submit">تأكيد الحجز واتساب</button>
+    <input id="cName" required placeholder="الاسم الكامل" autocomplete="name">
+    <input id="cPhone" required inputmode="tel" placeholder="رقم الهاتف (واتساب)" autocomplete="tel">
+    <input id="cAddress" required placeholder="العنوان بالتفصيل" autocomplete="street-address">
+    <p id="formErr" class="err" role="alert"></p>
+    <button class="btn wa big" type="submit">✅ تأكيد الطلب واتساب</button>
+    <p class="muted" style="text-align:center;font-size:13.5px">الدفع عند الاستلام — مفيش دفع مقدم</p>
   </form>
 </aside>
 
-<a id="waFloat" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="واتساب">واتساب</a>
+<div class="order-bar" id="orderBar">
+  <div class="sum"><span id="orderBarCount">0 منتج</span><span id="orderBarTotal" style="font-size:17px;color:var(--primary);font-weight:900"></span></div>
+  <button class="btn primary" id="orderBarBtn">عرض السلة وإتمام الطلب 🛒</button>
+</div>
+
+<a id="waFloat" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل واتساب">💬 واتساب</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/config.js"></script>
 <script src="js/store.js"></script>
 </body>
