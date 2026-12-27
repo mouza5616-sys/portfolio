@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صالون وحجز مواعيد — قالب حجز واتساب (تجريبي)</title>
+<meta name="description" content="صالون وحجز مواعيد — قالب حجز واتساب (تجريبي) — عربي RTL بطلب واتساب وسلة وكوبونات">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="container header-in">
+    <div class="logo" id="shopName">متجر</div>
+    <nav class="nav"><a href="#products">الخدمات</a><a href="#about">عن المتجر</a></nav>
+    <div class="header-actions">
+      <button id="favBtn" aria-label="المفضلة">♥ <span id="favCount">0</span></button>
+      <button id="cartBtn" aria-label="السلة">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero container">
+  <h1 id="heroTitle">أهلًا بك</h1>
+  <p id="heroTagline"></p>
+  <p class="demo-note">نسخة تجريبية للعرض فقط — الاسم والمنتجات والأسعار وهمية وتُستبدل ببيانات العميل من ملف الإعدادات.</p>
+  <a class="btn primary" href="#products">تصفح الخدمات</a>
+</section>
+
+<section class="benefits container">
+  <div>حجز واتساب</div><div>مواعيد مرنة</div><div>أسعار واضحة</div><div>بدون انتظار</div>
+</section>
+
+<main id="products" class="container">
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="ابحث عن خدمة…" aria-label="بحث">
+    <select id="category" aria-label="القسم"></select>
+    <select id="sort" aria-label="الترتيب">
+      <option value="featured">الأكثر تميزًا</option>
+      <option value="price-asc">السعر: من الأقل</option>
+      <option value="price-desc">السعر: من الأعلى</option>
+      <option value="discount">أكبر خصم</option>
+    </select>
+  </div>
+  <p id="resultCount" class="muted"></p>
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>لا توجد نتائج مطابقة.</p>
+</main>
+
+<section id="about" class="container about">
+  <h2>عن المتجر</h2>
+  <p>اكتب هنا نبذة الصالون ومواعيد العمل والعنوان. الحجز بيتم واتساب: اختار الخدمة واليوم والميعاد المفضل.</p>
+</section>
+
+<footer class="footer"><div class="container"><span id="footerName"></span> — جميع الحقوق محفوظة</div></footer>
+
+<!-- Quick view -->
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="close" id="modalClose" aria-label="إغلاق">×</button>
+    <img id="mImg" alt="">
+    <h3 id="mName"></h3><p id="mPrice" class="price"></p>
+    <label>المدة <select id="mSize"></select></label>
+    <label>اختيارات <select id="mColor"></select></label>
+    <label>الكمية <input id="mQty" type="number" min="1" max="99" value="1"></label>
+    <div class="row"><button class="btn primary" id="mAdd">أضف للحجز</button><button class="btn wa" id="mWa">احجز واتساب</button></div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<aside id="drawer" class="drawer" hidden aria-label="حجزك">
+  <button class="close" id="drawerClose" aria-label="إغلاق">×</button>
+  <h3>حجزك</h3>
+  <div id="cartItems"></div>
+  <div class="coupon row"><input id="coupon" placeholder="كود الخصم"><button class="btn" id="applyCoupon">تطبيق</button></div>
+  <p id="couponMsg" class="muted"></p>
+  <label>مكان الخدمة <select id="gov"></select></label>
+  <div class="totals">
+    <p>المجموع الفرعي: <b id="subTotal">0</b></p>
+    <p>الخصم: <b id="discount">0</b></p>
+    <p>الشحن: <b id="shipping">0</b></p>
+    <p class="grand">الإجمالي: <b id="grandTotal">0</b></p>
+  </div>
+  <form id="checkout">
+    <input id="cName" required placeholder="الاسم الكامل">
+    <input id="cPhone" required inputmode="tel" placeholder="رقم الهاتف (واتساب)">
+    <input id="cAddress" required placeholder="اليوم والميعاد المفضل + العنوان لو خدمة منزلية">
+    <p id="formErr" class="err"></p>
+    <button class="btn wa big" type="submit">تأكيد الحجز واتساب</button>
+  </form>
+</aside>
+
+<a id="waFloat" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="واتساب">واتساب</a>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+</body>
+</html>
