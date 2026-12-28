@@ -100,6 +100,8 @@ img{max-width:100%}
 .footer h3{color:#fff;margin:0 0 10px}
 .footer a{color:#ffffffd9;text-decoration:none;display:block;margin:6px 0}
 .footer a:hover{color:var(--accent)}
+.footer span{display:block;margin:6px 0;color:#ffffffc9}
+.footer-demo{font-size:13.5px;color:#ffffffa8}
 .footer-bottom{border-top:1px solid #ffffff2b;margin-top:28px;padding-top:18px;text-align:center;font-size:14px;color:#ffffffa8}
 .modal{position:fixed;inset:0;background:rgba(10,15,25,.62);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:60;padding:16px;animation:fade .2s}
 .modal[hidden]{display:none}
