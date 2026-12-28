@@ -10,22 +10,49 @@ window.STORE_CONFIG = {
     "background": "#faf5ef"
   },
   "freeShippingOver": 300,
+  "payment": {
+    "vodafoneCash": "01xxxxxxxxx (رقم تجريبي — يُستبدل برقم المحل)",
+    "instapay": "اسم مستخدم إنستاباي تجريبي — يُستبدل ببيانات المحل",
+    "codLabel": "الدفع عند الاستلام",
+    "codInfo": "هتدفع كاش لما طلبك يوصلك أو عند الاستلام من الكافيه.",
+    "note": "بيانات الدفع في النسخة التجريبية وهمية وتُستبدل ببيانات المحل عند التركيب."
+  },
+  "labels": {
+    "item": "مشروب/صنف",
+    "items": "أصناف",
+    "cartEmpty": "السلة فارغة — اختار مشروبك من المنيو.",
+    "remove": "حذف من السلة",
+    "barSuffix": "صنف في السلة",
+    "orderTitle": "طلب جديد من",
+    "placeLabel": "منطقة التوصيل/الاستلام",
+    "feeLabel": "التوصيل",
+    "qtyLabel": "الكمية",
+    "singleTitle": "طلب من",
+    "pickupAddress": "استلام من الكافيه — بدون عنوان توصيل",
+    "reviewNote": "⚠️ الأسعار والإجمالي للمراجعة فقط — الكافيه يراجع السعر والخصم والتوصيل ويؤكد الإجمالي والميعاد قبل التحضير.",
+    "demoNotice": "دي نسخة تجريبية للعرض: رقم واتساب الكافيه هنا رقم وهمي ومش هيفتح محادثة. عند تركيب القالب لكافيهك بيتحط رقم واتساب الكافيه الحقيقي، والطلبات توصلك عليه بفاتورة كاملة.\n\nلو عايز تطلب القالب نفسه، دوس زر «اطلب قالبك الآن واتساب»."
+  },
   "shipping": [
     {
       "name": "مدينتي",
-      "cost": 15
+      "cost": 15,
+      "time": "20-35 دقيقة (تجريبي)"
     },
     {
       "name": "التجمع",
-      "cost": 25
+      "cost": 25,
+      "time": "25-40 دقيقة (تجريبي)"
     },
     {
       "name": "الرحاب والشروق",
-      "cost": 30
+      "cost": 30,
+      "time": "30-45 دقيقة (تجريبي)"
     },
     {
       "name": "استلام من الكافيه",
-      "cost": 0
+      "cost": 0,
+      "time": "جاهز للاستلام بعد التأكيد",
+      "pickup": true
     }
   ],
   "coupons": {
@@ -50,7 +77,8 @@ window.STORE_CONFIG = {
         "سكر خفيف"
       ],
       "image": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "شوت إسبريسو مركز من بن محمص طازج (وصف تجريبي)."
     },
     {
       "id": 2,
@@ -67,7 +95,8 @@ window.STORE_CONFIG = {
         "لبن شوفان"
       ],
       "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "إسبريسو مع لبن مبخر ورغوة خفيفة (وصف تجريبي)."
     },
     {
       "id": 3,
@@ -83,7 +112,8 @@ window.STORE_CONFIG = {
         "لبن عادي",
         "لبن لوز"
       ],
-      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80",
+      "description": "لاتيه بصوص كراميل ولبن مبخر (وصف تجريبي)."
     },
     {
       "id": 4,
@@ -100,7 +130,8 @@ window.STORE_CONFIG = {
         "بدون سكر"
       ],
       "image": "https://images.unsplash.com/photo-1517959105821-eaf2591984ca?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "لاتيه مثلج على تلج، اختار نوع اللبن (وصف تجريبي)."
     },
     {
       "id": 5,
@@ -113,7 +144,8 @@ window.STORE_CONFIG = {
         "كبير"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=800&q=80",
+      "description": "ليمون ونعناع وصودا، منعش وبدون كحول (وصف تجريبي)."
     },
     {
       "id": 6,
@@ -129,7 +161,8 @@ window.STORE_CONFIG = {
         "بكريمة",
         "بدون كريمة"
       ],
-      "image": "https://images.unsplash.com/photo-1542990253-a781e04c0082?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1542990253-a781e04c0082?auto=format&fit=crop&w=800&q=80",
+      "description": "شوكولاتة ساخنة باللبن، بكريمة أو بدون (وصف تجريبي)."
     },
     {
       "id": 7,
@@ -143,7 +176,8 @@ window.STORE_CONFIG = {
         "شوكولاتة",
         "جبنة"
       ],
-      "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
+      "description": "كرواسون زبدة سادة أو شوكولاتة أو جبنة (وصف تجريبي)."
     },
     {
       "id": 8,
@@ -156,7 +190,8 @@ window.STORE_CONFIG = {
         "علبة 4 قطع"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+      "description": "براونيز شوكولاتة غني، قطعة أو علبة 4 قطع (وصف تجريبي)."
     }
   ]
 };

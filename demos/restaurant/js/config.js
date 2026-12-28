@@ -10,22 +10,49 @@ window.STORE_CONFIG = {
     "background": "#fff8f0"
   },
   "freeShippingOver": 500,
+  "payment": {
+    "vodafoneCash": "01xxxxxxxxx (رقم تجريبي — يُستبدل برقم المحل)",
+    "instapay": "اسم مستخدم إنستاباي تجريبي — يُستبدل ببيانات المحل",
+    "codLabel": "الدفع عند الاستلام",
+    "codInfo": "هتدفع كاش لما طلبك يوصلك أو عند الاستلام من المطعم.",
+    "note": "بيانات الدفع في النسخة التجريبية وهمية وتُستبدل ببيانات المحل عند التركيب."
+  },
+  "labels": {
+    "item": "صنف",
+    "items": "أصناف",
+    "cartEmpty": "السلة فارغة — اختار أكلك من المنيو.",
+    "remove": "حذف من السلة",
+    "barSuffix": "صنف في السلة",
+    "orderTitle": "طلب جديد من",
+    "placeLabel": "منطقة التوصيل/الاستلام",
+    "feeLabel": "التوصيل",
+    "qtyLabel": "الكمية",
+    "singleTitle": "طلب من",
+    "pickupAddress": "استلام من المطعم — بدون عنوان توصيل",
+    "reviewNote": "⚠️ الأسعار والإجمالي للمراجعة فقط — المطعم يراجع السعر والخصم والتوصيل ويؤكد الإجمالي والميعاد قبل التحضير.",
+    "demoNotice": "دي نسخة تجريبية للعرض: رقم واتساب المطعم هنا رقم وهمي ومش هيفتح محادثة. عند تركيب القالب لمطعمك بيتحط رقم واتساب مطعمك الحقيقي، والطلبات توصلك عليه بفاتورة كاملة.\n\nلو عايز تطلب القالب نفسه، دوس زر «اطلب قالبك الآن واتساب»."
+  },
   "shipping": [
     {
       "name": "مدينتي",
-      "cost": 20
+      "cost": 20,
+      "time": "30-45 دقيقة (تجريبي)"
     },
     {
       "name": "التجمع",
-      "cost": 30
+      "cost": 30,
+      "time": "35-50 دقيقة (تجريبي)"
     },
     {
       "name": "الرحاب والشروق",
-      "cost": 35
+      "cost": 35,
+      "time": "40-60 دقيقة (تجريبي)"
     },
     {
       "name": "استلام من المطعم",
-      "cost": 0
+      "cost": 0,
+      "time": "جاهز للاستلام بعد التأكيد",
+      "pickup": true
     }
   ],
   "coupons": {
@@ -52,7 +79,8 @@ window.STORE_CONFIG = {
         "سلطة إضافية"
       ],
       "image": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "فراخ متبلة ومشوية على الفحم، تتقدم مع عيش وسلطة وطحينة (وصف تجريبي)."
     },
     {
       "id": 2,
@@ -70,7 +98,8 @@ window.STORE_CONFIG = {
         "طحينة إضافية"
       ],
       "image": "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "كفتة لحم مشوية على الفحم مع بصل وبقدونس وطحينة (وصف تجريبي)."
     },
     {
       "id": 3,
@@ -87,7 +116,8 @@ window.STORE_CONFIG = {
         "بدون إضافات",
         "جبنة إضافية"
       ],
-      "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
+      "description": "مكرونة باللحم المفروم والبشاميل، تتخبز في الفرن وتتقدم سخنة (وصف تجريبي)."
     },
     {
       "id": 4,
@@ -106,7 +136,8 @@ window.STORE_CONFIG = {
         "خضار إضافي"
       ],
       "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "بيتزا بصوص طماطم وجبنة موزاريلا وريحان (وصف تجريبي)."
     },
     {
       "id": 5,
@@ -119,7 +150,8 @@ window.STORE_CONFIG = {
         "بالفراخ"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=800&q=80",
+      "description": "خس وفراخ مشوية وبارميزان وصوص سيزر (وصف تجريبي)."
     },
     {
       "id": 6,
@@ -136,7 +168,8 @@ window.STORE_CONFIG = {
         "مايونيز",
         "صوص جبنة"
       ],
-      "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80",
+      "description": "بطاطس مقلية مقرمشة، اختار الصوص اللي يعجبك (وصف تجريبي)."
     },
     {
       "id": 7,
@@ -152,7 +185,8 @@ window.STORE_CONFIG = {
         "بسكر",
         "بدون سكر"
       ],
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80",
+      "description": "عصير برتقال فريش يتعصر على الطلب (وصف تجريبي)."
     },
     {
       "id": 8,
@@ -168,7 +202,8 @@ window.STORE_CONFIG = {
         "فراولة",
         "شوكولاتة"
       ],
-      "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
+      "description": "تشيز كيك كريمي بصوص فراولة أو شوكولاتة (وصف تجريبي)."
     }
   ]
 };

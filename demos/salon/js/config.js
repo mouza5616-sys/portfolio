@@ -10,18 +10,45 @@ window.STORE_CONFIG = {
     "background": "#faf7fc"
   },
   "freeShippingOver": 0,
+  "payment": {
+    "vodafoneCash": "01xxxxxxxxx (رقم تجريبي — يُستبدل برقم المحل)",
+    "instapay": "اسم مستخدم إنستاباي تجريبي — يُستبدل ببيانات المحل",
+    "codLabel": "الدفع في الصالون / عند تقديم الخدمة",
+    "codInfo": "هتدفع كاش في الصالون أو عند تقديم الخدمة المنزلية.",
+    "note": "بيانات الدفع في النسخة التجريبية وهمية وتُستبدل ببيانات المحل عند التركيب."
+  },
+  "labels": {
+    "item": "خدمة",
+    "items": "خدمات",
+    "cartEmpty": "لسه مفيش خدمات في الحجز — اختار خدمتك.",
+    "remove": "حذف من الحجز",
+    "barSuffix": "خدمة في الحجز",
+    "orderTitle": "طلب حجز جديد من",
+    "placeLabel": "مكان الخدمة",
+    "feeLabel": "رسوم الخدمة المنزلية",
+    "qtyLabel": "عدد الأشخاص",
+    "singleTitle": "طلب حجز من",
+    "pickupAddress": "الحجز في الصالون — بدون عنوان",
+    "reviewNote": "⚠️ الأسعار والإجمالي للمراجعة فقط — الصالون يؤكد السعر والخصم والميعاد النهائي قبل تأكيد الحجز.",
+    "demoNotice": "دي نسخة تجريبية للعرض: رقم واتساب الصالون هنا رقم وهمي ومش هيفتح محادثة. عند تركيب القالب لصالونك بيتحط رقم واتساب الصالون الحقيقي، والحجوزات توصلك عليه بفاتورة كاملة.\n\nلو عايز تطلب القالب نفسه، دوس زر «اطلب قالبك الآن واتساب»."
+  },
+  "mode": "booking",
   "shipping": [
     {
       "name": "حجز في الصالون",
-      "cost": 0
+      "cost": 0,
+      "time": "الميعاد يُؤكد واتساب",
+      "pickup": true
     },
     {
       "name": "خدمة منزلية — مدينتي",
-      "cost": 100
+      "cost": 100,
+      "time": "الميعاد يُؤكد واتساب"
     },
     {
       "name": "خدمة منزلية — التجمع",
-      "cost": 150
+      "cost": 150,
+      "time": "الميعاد يُؤكد واتساب"
     }
   ],
   "coupons": {
@@ -45,7 +72,8 @@ window.STORE_CONFIG = {
         "قص وسيشوار"
       ],
       "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "قص شعر بمدة تقريبية 45 دقيقة، قص فقط أو قص وسيشوار (وصف تجريبي)."
     },
     {
       "id": 2,
@@ -61,7 +89,8 @@ window.STORE_CONFIG = {
         "هايلايت"
       ],
       "image": "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "صبغة شعر لون واحد أو هايلايت، المدة حسب طول الشعر (وصف تجريبي)."
     },
     {
       "id": 3,
@@ -73,7 +102,8 @@ window.STORE_CONFIG = {
         "3 ساعات"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80",
+      "description": "بروتين وكيراتين لتنعيم الشعر، جلسة طويلة حوالي 3 ساعات (وصف تجريبي)."
     },
     {
       "id": 4,
@@ -88,7 +118,8 @@ window.STORE_CONFIG = {
         "عادي",
         "جيل"
       ],
-      "image": "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80",
+      "description": "مانيكير وباديكير عادي أو جيل (وصف تجريبي)."
     },
     {
       "id": 5,
@@ -104,7 +135,8 @@ window.STORE_CONFIG = {
         "هيدرافيشيال"
       ],
       "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "تنظيف بشرة عادي أو هيدرافيشيال (وصف تجريبي)."
     },
     {
       "id": 6,
@@ -116,7 +148,8 @@ window.STORE_CONFIG = {
         "ساعة ونص"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+      "description": "ميك أب سواريه للمناسبات (وصف تجريبي)."
     },
     {
       "id": 7,
@@ -131,7 +164,8 @@ window.STORE_CONFIG = {
         "مع تجربة",
         "بدون تجربة"
       ],
-      "image": "https://images.unsplash.com/photo-1457972729786-0411a3b2b626?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1457972729786-0411a3b2b626?auto=format&fit=crop&w=800&q=80",
+      "description": "ميك أب عروسة مع تجربة أو بدون، حجز مبكر (وصف تجريبي)."
     },
     {
       "id": 8,
@@ -146,7 +180,8 @@ window.STORE_CONFIG = {
         "حلاقة فقط",
         "حلاقة وبخار"
       ],
-      "image": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80",
+      "description": "حلاقة وتحديد دقن، حلاقة فقط أو حلاقة وبخار (وصف تجريبي)."
     }
   ]
 };

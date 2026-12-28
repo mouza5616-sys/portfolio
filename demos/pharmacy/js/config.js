@@ -10,22 +10,49 @@ window.STORE_CONFIG = {
     "background": "#f2faf8"
   },
   "freeShippingOver": 500,
+  "payment": {
+    "vodafoneCash": "01xxxxxxxxx (رقم تجريبي — يُستبدل برقم المحل)",
+    "instapay": "اسم مستخدم إنستاباي تجريبي — يُستبدل ببيانات المحل",
+    "codLabel": "الدفع عند الاستلام",
+    "codInfo": "هتدفع كاش لما طلبك يوصلك أو عند الاستلام من الصيدلية.",
+    "note": "بيانات الدفع في النسخة التجريبية وهمية وتُستبدل ببيانات المحل عند التركيب."
+  },
+  "labels": {
+    "item": "منتج",
+    "items": "منتجات",
+    "cartEmpty": "السلة فارغة — اختار منتج عناية.",
+    "remove": "حذف من السلة",
+    "barSuffix": "منتج في السلة",
+    "orderTitle": "طلب جديد من",
+    "placeLabel": "منطقة التوصيل/الاستلام",
+    "feeLabel": "التوصيل",
+    "qtyLabel": "الكمية",
+    "singleTitle": "طلب من",
+    "pickupAddress": "استلام من الصيدلية — بدون عنوان توصيل",
+    "reviewNote": "⚠️ الأسعار والإجمالي للمراجعة فقط — الصيدلية تراجع السعر والخصم والتوصيل وتؤكد الإجمالي النهائي قبل تأكيد الطلب. لا يتم بيع أدوية بروشتة أونلاين.",
+    "demoNotice": "دي نسخة تجريبية للعرض: رقم واتساب الصيدلية هنا رقم وهمي ومش هيفتح محادثة. عند تركيب القالب لصيدليتك بيتحط رقم واتساب الصيدلية الحقيقي، والطلبات توصلك عليه بفاتورة كاملة.\n\nلو عايز تطلب القالب نفسه، دوس زر «اطلب قالبك الآن واتساب»."
+  },
   "shipping": [
     {
       "name": "مدينتي",
-      "cost": 20
+      "cost": 20,
+      "time": "30-45 دقيقة (تجريبي)"
     },
     {
       "name": "التجمع",
-      "cost": 30
+      "cost": 30,
+      "time": "35-50 دقيقة (تجريبي)"
     },
     {
       "name": "الرحاب والشروق",
-      "cost": 35
+      "cost": 35,
+      "time": "40-60 دقيقة (تجريبي)"
     },
     {
       "name": "استلام من الصيدلية",
-      "cost": 0
+      "cost": 0,
+      "time": "جاهز للاستلام بعد التأكيد",
+      "pickup": true
     }
   ],
   "coupons": {
@@ -50,7 +77,8 @@ window.STORE_CONFIG = {
         "للبشرة الدهنية"
       ],
       "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "كريم مرطب يومي للوجه، اختار نوع بشرتك (وصف تجريبي)."
     },
     {
       "id": 2,
@@ -63,7 +91,8 @@ window.STORE_CONFIG = {
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1631730359585-38a4935cbec4?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "سيروم فيتامين C لإشراقة البشرة (وصف تجريبي)."
     },
     {
       "id": 3,
@@ -79,7 +108,8 @@ window.STORE_CONFIG = {
         "بالأرجان",
         "بجوز الهند"
       ],
-      "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+      "description": "شامبو بمكونات طبيعية، بالأرجان أو جوز الهند (وصف تجريبي)."
     },
     {
       "id": 4,
@@ -92,7 +122,8 @@ window.STORE_CONFIG = {
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "واقي شمس SPF50 للاستخدام اليومي (وصف تجريبي)."
     },
     {
       "id": 5,
@@ -105,7 +136,8 @@ window.STORE_CONFIG = {
         "60 كبسولة"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=800&q=80",
+      "description": "فيتامينات متعددة — مكمل غذائي مش بديل عن العلاج (وصف تجريبي)."
     },
     {
       "id": 6,
@@ -121,7 +153,8 @@ window.STORE_CONFIG = {
         "نعناع",
         "تبييض"
       ],
-      "image": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+      "description": "معجون أسنان طبي، نعناع أو تبييض (وصف تجريبي)."
     },
     {
       "id": 7,
@@ -134,7 +167,8 @@ window.STORE_CONFIG = {
         "100 مل"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+      "description": "عطر شرقي ثابت برائحة دافية (وصف تجريبي)."
     },
     {
       "id": 8,
@@ -149,7 +183,8 @@ window.STORE_CONFIG = {
         "بالعسل",
         "بالألوفيرا"
       ],
-      "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80",
+      "description": "كريم يدين مرطب بالعسل أو الألوفيرا (وصف تجريبي)."
     }
   ]
 };

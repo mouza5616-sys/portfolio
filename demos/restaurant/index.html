@@ -19,14 +19,14 @@
 </head>
 <body>
 <a class="skip" href="#products">تخطي إلى المنتجات</a>
-<div class="announce">🎁 عرض تجريبي: كود DEMO10 خصم 10% — نسخة عرض، البيانات وهمية</div>
+<div class="announce" id="demoAnnounce">🎁 عرض تجريبي: كود DEMO10 خصم 10% — نسخة عرض، البيانات وهمية <button type="button" class="announce-close" id="announceClose" aria-label="إخفاء إشعار النسخة التجريبية">×</button></div>
 <header class="header">
   <div class="container header-in">
     <div class="logo" id="shopName">متجر</div>
-    <nav class="nav" aria-label="التنقل الرئيسي"><a href="#products">المنيو</a><a href="#how">إزاي تطلب</a><a href="#faq">أسئلة شائعة</a><a href="#about">عن المتجر</a></nav>
+    <nav class="nav" aria-label="التنقل الرئيسي"><a href="#products">المنيو</a><a href="#deals">العروض</a><a href="#guide">دليل الطلب</a><a href="#payment">الدفع</a><a href="#how">إزاي تطلب</a><a href="#faq">أسئلة شائعة</a><a href="#about">عن المتجر</a></nav>
     <div class="header-actions">
-      <button id="favBtn" aria-label="المفضلة">♥ <span id="favCount">0</span></button>
-      <button id="cartBtn" aria-label="سلة التسوق">🛒 <span id="cartCount">0</span></button>
+      <button type="button" id="favBtn" aria-label="المفضلة">♥ <span id="favCount">0</span></button>
+      <button type="button" id="cartBtn" aria-label="سلة التسوق">🛒 <span id="cartCount">0</span></button>
     </div>
   </div>
 </header>
@@ -38,7 +38,7 @@
       <h1 id="heroTitle">أهلًا بك</h1>
       <p class="lead" id="heroTagline"></p>
       <div class="hero-cta">
-        <a class="btn primary" href="#products">تصفح المنيو ↓</a>
+        <a class="btn primary" id="browseBtn" href="#products">تصفح المنيو ↓</a>
         <a class="btn ghost" id="heroWa" target="_blank" rel="noopener noreferrer">💬 اطلب واتساب</a>
       </div>
       <div class="hero-stats"><div><b>+8</b><span>صنف في المنيو</span></div><div><b>30 د</b><span>متوسط التوصيل (تجريبي)</span></div><div><b>4.8★</b><span>تقييم العملاء (تجريبي)</span></div></div>
@@ -48,13 +48,20 @@
   </div>
 </section>
 
-<section class="benefits container" aria-label="مميزات المتجر"><div class="reveal"><span class="ic" aria-hidden="true">🛵</span><div><b>توصيل سريع</b><span>مناطق توصيل وأسعار واضحة قبل الطلب</span></div></div><div class="reveal"><span class="ic" aria-hidden="true">💵</span><div><b>دفع عند الاستلام</b><span>كاش أو تحويل، زي ما تحب</span></div></div><div class="reveal"><span class="ic" aria-hidden="true">🥗</span><div><b>مكونات طازجة</b><span>تحضير يومي بأجود الخامات</span></div></div><div class="reveal"><span class="ic" aria-hidden="true">💬</span><div><b>طلب واتساب</b><span>فاتورة كاملة توصلك في رسالة واحدة</span></div></div></section>
+<section class="benefits container" aria-label="مميزات المتجر"><div class="reveal"><span class="ic" aria-hidden="true">🛵</span><div><b>توصيل سريع</b><span>مناطق توصيل وأسعار واضحة قبل الطلب</span></div></div><div class="reveal"><span class="ic" aria-hidden="true">💵</span><div><b>دفع بثلاث طرق</b><span>عند الاستلام أو فودافون كاش أو إنستاباي</span></div></div><div class="reveal"><span class="ic" aria-hidden="true">🥗</span><div><b>مكونات طازجة</b><span>تحضير يومي بأجود الخامات</span></div></div><div class="reveal"><span class="ic" aria-hidden="true">💬</span><div><b>طلب واتساب</b><span>فاتورة كاملة توصلك في رسالة واحدة</span></div></div></section>
 
+
+<section id="deals" class="container"><div class="deals reveal">
+  <div><span class="eyebrow">عروض تجريبية</span><h2>خصومات على أطباق مختارة</h2><p>كود DEMO10 خصم إضافي 10% — عرض للعرض فقط والأسعار وهمية.</p><a class="btn primary" href="#products">شوف العروض ↓</a></div>
+  <div class="countdown" aria-label="الوقت المتبقي على العرض التجريبي"><div><b id="cdH">48</b><span>ساعة</span></div><div><b id="cdM">00</b><span>دقيقة</span></div><div><b id="cdS">00</b><span>ثانية</span></div></div>
+</div></section>
 <main id="products" class="container">
   <div class="section-head reveal"><h2>المنيو</h2><p>اختار، ضيف للسلة، واطلب واتساب بفاتورة جاهزة</p></div>
   <div class="toolbar">
     <input id="search" type="search" placeholder="ابحث في المنيو…" aria-label="بحث">
     <select id="category" aria-label="القسم"></select>
+    <select id="priceRange" aria-label="نطاق السعر"><option value="all">كل الأسعار</option><option value="0-80">أقل من 80 جنيه</option><option value="80-150">80 – 150 جنيه</option><option value="150-">أكثر من 150 جنيه</option></select>
+    <button class="btn" id="clearFilters" type="button" hidden>مسح الفلاتر ✕</button>
     <select id="sort" aria-label="الترتيب">
       <option value="featured">الأكثر طلبًا</option>
       <option value="price-asc">السعر: من الأقل</option>
@@ -67,16 +74,35 @@
   <div id="grid" class="grid"></div>
   <p id="empty" class="empty" hidden>لا توجد نتائج مطابقة — جرّب كلمة بحث تانية.</p>
 </main>
+<section id="recent" class="container" hidden>
+  <div class="section-head"><h2>آخر ما شاهدته</h2><p>أصناف فتحتها قبل كده — محفوظة على جهازك بس</p></div>
+  <div id="recentGrid" class="grid"></div>
+  <p style="text-align:center"><button class="btn" id="clearRecent" type="button">مسح آخر ما شاهدته</button></p>
+</section>
+
 
 <section id="how" class="container">
   <div class="section-head reveal"><h2>إزاي تطلب؟</h2><p>3 خطوات بس وطلبك يوصلنا واتساب</p></div>
   <div class="steps"><div class="step reveal"><div class="n">1</div><b>اختار أكلك</b><p>تصفح المنيو واختار الحجم والإضافات</p></div><div class="step reveal"><div class="n">2</div><b>أكد طلبك</b><p>راجع السلة واكتب اسمك وعنوانك</p></div><div class="step reveal"><div class="n">3</div><b>استلم سخن</b><p>الطلب بيوصلك واتساب وبيتحضر فورًا</p></div></div>
 </section>
 
+
+<section id="guide" class="container">
+  <div class="section-head reveal"><h2>دليل الطلب والحساسية</h2><p>اختار الحجم والإضافات صح قبل ما تطلب</p></div>
+  <div class="guide-grid"><div class="guide-card reveal"><b>🍗 أحجام المشويات</b><p>الربع والنصف والفرخة الكاملة أوزان تقريبية قبل التسوية — الوزن الفعلي بيأكده المطعم عند الطلب.</p></div><div class="guide-card reveal"><b>🌶️ درجة الشطة</b><p>لو عايز الأكل حار أو بدون شطة، اكتبها في ملاحظات الطلب والمطعم بيأكدها معاك.</p></div><div class="guide-card reveal"><b>🥜 حساسية الطعام</b><p>لو عندك حساسية من مكسرات أو ألبان أو جلوتين، اكتبها بوضوح في الملاحظات واسأل المطعم قبل التأكيد.</p></div><div class="guide-card reveal"><b>🛵 توصيل أو استلام</b><p>اختار منطقة التوصيل أو الاستلام من المطعم بدون رسوم، وسعر التوصيل ظاهر قبل ما تأكد.</p></div></div>
+</section>
+<section id="payment" class="container">
+  <div class="section-head reveal"><h2>طرق الدفع</h2><p>اختار اللي يناسبك عند إتمام الطلب — بيانات النسخة التجريبية وهمية</p></div>
+  <div class="pay-grid">
+    <div class="pay-card reveal"><span class="ic">💵</span><b>الدفع عند الاستلام</b><p>ادفع كاش لما طلبك يوصلك أو عند الاستلام من المطعم.</p></div>
+    <div class="pay-card reveal"><span class="ic">📱</span><b>فودافون كاش</b><p id="payVodafone">رقم تجريبي — يُستبدل برقم المحل الحقيقي عند التركيب.</p></div>
+    <div class="pay-card reveal"><span class="ic">⚡</span><b>إنستاباي InstaPay</b><p id="payInstapay">بيانات تجريبية — تُستبدل ببيانات المحل الحقيقية عند التركيب.</p></div>
+  </div>
+</section>
 <section class="container"><div class="trust reveal">
   <h2>اطلب وانت مطمن</h2>
-  <p>كل حاجة واضحة قبل ما تأكد: السعر، الخصم، وسعر التوصيل — والدفع عند الاستلام.</p>
-  <div class="trust-grid"><div><b>توصيل لمناطق محددة</b>أسعار توصيل معلنة لكل منطقة، وشحن مجاني فوق مبلغ تحدده.</div><div><b>دفع عند الاستلام</b>مفيش دفع مقدم — ادفع لما طلبك يوصلك.</div><div><b>طلب منظم</b>كل طلب بيوصلك بفاتورة: الأصناف والأحجام والإضافات والإجمالي.</div></div>
+  <p>كل حاجة واضحة قبل ما تأكد: السعر، الخصم، وسعر التوصيل — والدفع عند الاستلام أو فودافون كاش أو إنستاباي.</p>
+  <div class="trust-grid"><div><b>توصيل لمناطق محددة</b>أسعار توصيل معلنة لكل منطقة، وتوصيل مجاني فوق مبلغ يحدده المطعم، أو استلام من المطعم بدون رسوم.</div><div><b>دفع بثلاث طرق</b>عند الاستلام، أو فودافون كاش، أو إنستاباي — وطريقة الدفع بتظهر في فاتورة الواتساب.</div><div><b>طلب منظم</b>كل طلب بيوصلك بفاتورة: الأصناف والأحجام والإضافات والإجمالي، والمطعم بيأكد السعر والميعاد قبل التحضير.</div></div>
 </div></section>
 
 <section class="container">
@@ -86,20 +112,21 @@
 
 <section id="faq" class="container">
   <div class="section-head reveal"><h2>أسئلة شائعة</h2></div>
-  <div class="faq"><details><summary>إزاي أطلب؟</summary><p>اختار الأصناف من المنيو، ضيفها للسلة، واكتب اسمك ورقمك وعنوانك — الطلب هيتبعت واتساب بفاتورة كاملة.</p></details><details><summary>الدفع إزاي؟</summary><p>عند الاستلام كاش، أو تحويل فودافون كاش/إنستاباي حسب ما يتفق عليه المطعم.</p></details><details><summary>التوصيل بياخد وقت قد إيه؟</summary><p>حسب منطقتك ووقت الطلب، والمطعم بيأكد معاك على واتساب بعد استلام الطلب.</p></details></div>
+  <div class="faq"><details><summary>إزاي أطلب؟</summary><p>اختار الأصناف من المنيو والحجم والإضافات، ضيفها للسلة، واكتب اسمك ورقمك وعنوانك — الطلب هيتبعت واتساب بفاتورة كاملة.</p></details><details><summary>الدفع إزاي؟</summary><p>ثلاث طرق: الدفع عند الاستلام، أو فودافون كاش، أو إنستاباي. بتختار الطريقة وانت بتأكد الطلب وبتظهر في فاتورة الواتساب. بيانات الدفع في النسخة التجريبية وهمية.</p></details><details><summary>التوصيل بياخد وقت قد إيه؟</summary><p>حسب منطقتك ووقت الطلب، والمطعم بيأكد معاك الميعاد على واتساب بعد استلام الطلب. تقدر كمان تختار الاستلام من المطعم بدون رسوم توصيل.</p></details><details><summary>عندي حساسية من أكل معين، أعمل إيه؟</summary><p>اكتب الحساسية بوضوح في ملاحظات الطلب، واستنى تأكيد المطعم على واتساب قبل التحضير.</p></details></div>
 </section>
 
 <section id="about" class="container about reveal">
   <h2>عن المتجر</h2>
-  <p>دي نسخة تجريبية للعرض فقط ببيانات وهمية. عند تركيب القالب لنشاطك الحقيقي بتتبدل كل حاجة ببياناتك: الاسم والشعار والمنتجات والأسعار ومواعيد العمل ومناطق التوصيل ورقم الواتساب — من غير ما تحتاج تعدل في الكود.</p><div class="about-points"><div><b>طلب منظم</b><span>كل طلب بيوصلك واتساب بفاتورة كاملة: الأصناف والاختيارات والإجمالي.</span></div><div><b>من غير مصاريف شهرية</b><span>الموقع بيترفع على استضافة مجانية، فمفيش اشتراك شهري.</span></div><div><b>وضوح كامل</b><span>الأسعار والتوصيل واضحين قبل تأكيد أي طلب، والدفع عند الاستلام.</span></div></div>
+  <p>دي نسخة تجريبية للعرض فقط ببيانات وهمية. عند تركيب القالب لنشاطك الحقيقي بتتبدل كل حاجة ببياناتك: الاسم والشعار والمنتجات والأسعار ومواعيد العمل ومناطق التوصيل ورقم الواتساب — من غير ما تحتاج تعدل في الكود.</p><div class="about-points"><div><b>طلب منظم</b><span>كل طلب بيوصلك واتساب بفاتورة كاملة: الأصناف والاختيارات والإجمالي.</span></div><div><b>من غير مصاريف شهرية</b><span>الموقع بيترفع على استضافة مجانية، فمفيش اشتراك شهري.</span></div><div><b>وضوح كامل</b><span>الأسعار والتوصيل واضحين قبل تأكيد أي طلب، والدفع عند الاستلام أو فودافون كاش أو إنستاباي.</span></div></div>
 </section>
 
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
-      <div><h3 id="footerName"></h3><p>طلب واتساب بفاتورة جاهزة ودفع عند الاستلام.</p></div>
-      <div><h3>روابط سريعة</h3><a href="#products">المنيو</a><a href="#how">إزاي تطلب</a><a href="#faq">أسئلة شائعة</a></div>
-      <div><h3>تواصل معانا</h3><a id="footerWa" target="_blank" rel="noopener noreferrer">💬 واتساب</a><a href="#about">عن المتجر</a></div>
+      <div><h3 id="footerName"></h3><p>منيو أكلات شرقية وغربية: مشويات وأطباق رئيسية وبيتزا وحلويات، وطلب واتساب بفاتورة جاهزة ودفع عند الاستلام.</p><p class="footer-demo">نسخة تجريبية للعرض — بيانات التواصل والموقع سيتم إضافتها ببيانات المحل الحقيقية عند التركيب.</p></div>
+      <div><h3>صفحات الموقع</h3><a href="#products">المنيو</a><a href="#deals">العروض</a><a href="#guide">دليل الطلب والحساسية</a><a href="#payment">طرق الدفع</a><a href="#how">إزاي تطلب</a><a href="#faq">أسئلة شائعة</a><a href="#about">عن المتجر</a></div>
+      <div><h3>تواصل معانا</h3><a id="footerWa" target="_blank" rel="noopener noreferrer">💬 واتساب</a><span>📞 رقم الهاتف: سيتم إضافته</span><span>✉️ البريد الإلكتروني: سيتم إضافته</span><span>🕐 مواعيد العمل: سيتم إضافتها</span><span>📘 فيسبوك: سيتم إضافته</span><span>📷 إنستجرام: سيتم إضافته</span></div>
+      <div><h3>موقعنا</h3><span>📍 العنوان: سيتم إضافته عند تركيب القالب للمحل</span><span>🗺️ موقعنا على Google Maps: سيتم إضافته</span><span>🛵 توصيل لمناطق محددة أو استلام من المطعم — الأسعار والمدة ظاهرة عند إتمام الطلب</span></div>
     </div>
     <div class="footer-bottom">© <span id="year"></span> <span id="footerName2"></span> — جميع الحقوق محفوظة · نسخة تجريبية للعرض</div>
   </div>
@@ -107,53 +134,61 @@
 
 <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="modal-card">
-    <button class="close" id="modalClose" aria-label="إغلاق">×</button>
+    <button type="button" class="close" id="modalClose" aria-label="إغلاق">×</button>
     <img id="mImg" alt="">
-    <h3 id="mName"></h3><p id="mPrice" class="price"></p>
+    <h3 id="mName"></h3><p id="mDesc" class="muted"></p><p id="mMat" class="muted"></p><p id="mPrice" class="price"></p><p id="mTotal" class="muted"></p>
     <label>الحجم <select id="mSize"></select></label>
     <label>إضافات <select id="mColor"></select></label>
-    <label>الكمية <input id="mQty" type="number" min="1" max="99" value="1"></label>
-    <div class="row"><button class="btn primary" id="mAdd">أضف للسلة</button><button class="btn wa" id="mWa">اطلب واتساب</button></div>
+    <label>الكمية <input id="mQty" type="number" aria-label="الكمية" min="1" max="20" value="1"></label>
+    <div class="row"><button type="button" class="btn primary" id="mAdd">أضف للسلة</button><button type="button" class="btn wa" id="mWa">اطلب واتساب</button><button type="button" class="fav" id="mFav" aria-label="المفضلة">♥</button></div>
   </div>
 </div>
 
-<aside id="drawer" class="drawer" hidden aria-label="سلة التسوق">
-  <button class="close" id="drawerClose" aria-label="إغلاق">×</button>
+<aside id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-label="سلة التسوق">
+  <button type="button" class="close" id="drawerClose" aria-label="إغلاق">×</button>
   <h3>🛒 سلة التسوق</h3>
   <div id="cartItems"></div>
   <div class="ship-progress" id="shipProgress" hidden><span id="shipMsg"></span><div class="bar"><div class="fill" id="shipFill"></div></div></div>
-  <div class="coupon row"><input id="coupon" placeholder="كود الخصم (جرّب DEMO10)" aria-label="كود الخصم"><button class="btn" id="applyCoupon">تطبيق</button></div>
+  <div class="coupon row"><input id="coupon" maxlength="30" autocomplete="off" placeholder="كود الخصم (جرّب DEMO10)" aria-label="كود الخصم"><button type="button" class="btn" id="applyCoupon">تطبيق</button></div>
   <p id="couponMsg" class="muted" aria-live="polite"></p>
-  <label>منطقة التوصيل / المحافظة <select id="gov"></select></label>
+  <label>منطقة التوصيل أو الاستلام <select id="gov"></select></label>
   <div class="totals">
     <p><span>المجموع الفرعي</span><b id="subTotal">0</b></p>
     <p><span>الخصم</span><b id="discount">0</b></p>
-    <p><span>الشحن</span><b id="shipping">0</b></p>
-    <p class="grand"><span>الإجمالي</span><b id="grandTotal">0</b></p>
+    <p><span>التوصيل</span><b id="shipping">0</b></p>
+    <p class="grand"><span>الإجمالي</span><b id="grandTotal">0</b></p><p class="muted" style="font-size:13px">الأسعار والإجمالي للمراجعة — المحل يؤكد السعر والخصم والرسوم قبل تأكيد الطلب.</p>
   </div>
   <form id="checkout"><input id="cWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
-    <input id="cName" required placeholder="الاسم الكامل" autocomplete="name">
-    <input id="cPhone" required inputmode="tel" placeholder="رقم الهاتف (واتساب)" autocomplete="tel">
-    <input id="cAddress" required placeholder="العنوان بالتفصيل" autocomplete="street-address">
+    <input id="cName" required maxlength="80" aria-label="الاسم الكامل" placeholder="الاسم الكامل" autocomplete="name">
+    <input id="cPhone" required maxlength="20" aria-label="رقم الهاتف واتساب" inputmode="tel" placeholder="رقم الهاتف (واتساب)" autocomplete="tel">
+    <input id="cAddress" maxlength="200" aria-label="العنوان بالتفصيل" placeholder="العنوان بالتفصيل (اختياري لو هتستلم من المحل)" autocomplete="street-address">
+    <input id="cNotes" aria-label="ملاحظات اختيارية" placeholder="ملاحظات (اختياري): درجة الشطة، حساسية طعام، ميعاد مفضل…" maxlength="250">
+    <fieldset class="pay-choose"><legend>طريقة الدفع</legend>
+      <label><input type="radio" name="pay" value="cod" checked> 💵 الدفع عند الاستلام</label>
+      <label><input type="radio" name="pay" value="vodafone"> 📱 فودافون كاش</label>
+      <label><input type="radio" name="pay" value="instapay"> ⚡ إنستاباي InstaPay</label>
+      <p id="payInfo" class="muted" aria-live="polite"></p>
+    </fieldset>
     <p id="formErr" class="err" role="alert"></p>
     <button class="btn wa big" type="submit">✅ تأكيد الطلب واتساب</button>
-    <p class="muted" style="text-align:center;font-size:13.5px">الدفع عند الاستلام — مفيش دفع مقدم</p>
+    <p class="muted" style="text-align:center;font-size:13.5px">هتوصلك فاتورة واتساب برقم طلب وطريقة الدفع اللي اخترتها — بيانات الدفع التجريبية وهمية</p>
   </form>
 </aside>
 
 <div class="order-bar" id="orderBar">
   <div class="sum"><span id="orderBarCount">0 منتج</span><span id="orderBarTotal" style="font-size:17px;color:var(--primary);font-weight:900"></span></div>
-  <button class="btn primary" id="orderBarBtn">عرض السلة وإتمام الطلب 🛒</button>
+  <button type="button" class="btn primary" id="orderBarBtn">عرض السلة وإتمام الطلب 🛒</button>
 </div>
 
+<button type="button" id="toTop" class="to-top" aria-label="العودة لأعلى الصفحة" hidden>↑</button>
 <a id="waFloat" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل واتساب">💬 واتساب</a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/config.js?v=20261228"></script>
-<script src="js/store.js?v=20261228"></script>
 
-<div id="order-cta"><button class="cta-close" id="ctaClose" aria-label="إخفاء عرض القالب">×</button>
+<div id="order-cta"><button type="button" class="cta-close" id="ctaClose" aria-label="إخفاء عرض القالب">×</button>
 <a href="https://wa.me/201018163441?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%82%D8%A7%D9%84%D8%A8%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%AC%D8%A7%D9%87%D8%B2%20%D9%84%D9%85%D8%AD%D9%84%D9%8A.%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" target="_blank" rel="noopener" >اطلب قالبك الآن واتساب</a>
 <div class="cta-price">1000 جنيه للمحلات المصرية — 50% مقدم فودافون كاش/إنستاباي والباقي عند التسليم</div>
 </div>
+<script src="js/config.js?v=20261228"></script>
+<script src="js/store.js?v=20261228"></script>
 </body>
 </html>

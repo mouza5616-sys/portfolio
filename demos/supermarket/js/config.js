@@ -10,22 +10,49 @@ window.STORE_CONFIG = {
     "background": "#f4fbf0"
   },
   "freeShippingOver": 500,
+  "payment": {
+    "vodafoneCash": "01xxxxxxxxx (رقم تجريبي — يُستبدل برقم المحل)",
+    "instapay": "اسم مستخدم إنستاباي تجريبي — يُستبدل ببيانات المحل",
+    "codLabel": "الدفع عند الاستلام",
+    "codInfo": "هتدفع كاش لما طلبك يوصلك أو عند الاستلام من السوبر ماركت.",
+    "note": "بيانات الدفع في النسخة التجريبية وهمية وتُستبدل ببيانات المحل عند التركيب."
+  },
+  "labels": {
+    "item": "منتج",
+    "items": "منتجات",
+    "cartEmpty": "السلة فارغة — اختار طلبات بيتك.",
+    "remove": "حذف من السلة",
+    "barSuffix": "منتج في السلة",
+    "orderTitle": "طلب جديد من",
+    "placeLabel": "منطقة التوصيل/الاستلام",
+    "feeLabel": "التوصيل",
+    "qtyLabel": "الكمية",
+    "singleTitle": "طلب من",
+    "pickupAddress": "استلام من السوبر ماركت — بدون عنوان توصيل",
+    "reviewNote": "⚠️ الأسعار والإجمالي للمراجعة فقط — السوبر ماركت يراجع السعر والخصم والتوصيل وتوفر الأصناف ويؤكد الإجمالي النهائي قبل تأكيد الطلب.",
+    "demoNotice": "دي نسخة تجريبية للعرض: رقم واتساب السوبر ماركت هنا رقم وهمي ومش هيفتح محادثة. عند تركيب القالب لسوبر ماركتك بيتحط رقم الواتساب الحقيقي، والطلبات توصلك عليه بفاتورة كاملة.\n\nلو عايز تطلب القالب نفسه، دوس زر «اطلب قالبك الآن واتساب»."
+  },
   "shipping": [
     {
       "name": "مدينتي",
-      "cost": 20
+      "cost": 20,
+      "time": "30-60 دقيقة (تجريبي)"
     },
     {
       "name": "التجمع",
-      "cost": 30
+      "cost": 30,
+      "time": "45-75 دقيقة (تجريبي)"
     },
     {
       "name": "الرحاب والشروق",
-      "cost": 35
+      "cost": 35,
+      "time": "60-90 دقيقة (تجريبي)"
     },
     {
       "name": "استلام من السوبر ماركت",
-      "cost": 0
+      "cost": 0,
+      "time": "جاهز للاستلام بعد التأكيد",
+      "pickup": true
     }
   ],
   "coupons": {
@@ -47,7 +74,8 @@ window.STORE_CONFIG = {
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "أرز مصري حبة متوسطة، 1 أو 5 كيلو (وصف تجريبي)."
     },
     {
       "id": 2,
@@ -60,7 +88,8 @@ window.STORE_CONFIG = {
         "3 لتر"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80",
+      "description": "زيت عباد الشمس للطبخ والقلي (وصف تجريبي)."
     },
     {
       "id": 3,
@@ -74,7 +103,8 @@ window.STORE_CONFIG = {
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "لبن كامل الدسم طازج (وصف تجريبي)."
     },
     {
       "id": 4,
@@ -90,7 +120,8 @@ window.STORE_CONFIG = {
         "ملح خفيف",
         "عادية"
       ],
-      "image": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=800&q=80",
+      "description": "جبنة بيضاء ملح خفيف أو عادية (وصف تجريبي)."
     },
     {
       "id": 5,
@@ -102,7 +133,8 @@ window.STORE_CONFIG = {
         "كرتونة 30"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=800&q=80",
+      "description": "بيض أحمر كرتونة 30 بيضة (وصف تجريبي)."
     },
     {
       "id": 6,
@@ -119,7 +151,8 @@ window.STORE_CONFIG = {
         "محوجة"
       ],
       "image": "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "قهوة مطحونة سادة أو محوجة (وصف تجريبي)."
     },
     {
       "id": 7,
@@ -132,7 +165,8 @@ window.STORE_CONFIG = {
         "6 كيلو"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=800&q=80",
+      "description": "منظف غسيل للملابس، 3 أو 6 كيلو (وصف تجريبي)."
     },
     {
       "id": 8,
@@ -145,7 +179,8 @@ window.STORE_CONFIG = {
         "علبة 6"
       ],
       "colors": [],
-      "image": "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80",
+      "description": "شوكولاتة بالبندق، قطعة أو علبة 6 (وصف تجريبي)."
     }
   ]
 };

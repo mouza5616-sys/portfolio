@@ -10,22 +10,48 @@ window.STORE_CONFIG = {
     "background": "#fbf7f8"
   },
   "freeShippingOver": 1200,
+  "payment": {
+    "vodafoneCash": "01xxxxxxxxx (رقم تجريبي — يُستبدل برقم المحل)",
+    "instapay": "اسم مستخدم إنستاباي تجريبي — يُستبدل ببيانات المحل",
+    "codLabel": "الدفع عند الاستلام بعد المعاينة",
+    "codInfo": "هتدفع كاش بعد ما تعاين القطعة عند الاستلام.",
+    "note": "بيانات الدفع في النسخة التجريبية وهمية وتُستبدل ببيانات المحل عند التركيب."
+  },
+  "labels": {
+    "item": "قطعة",
+    "items": "قطع",
+    "cartEmpty": "السلة فارغة — اختار قطعتك من التشكيلة.",
+    "remove": "حذف من السلة",
+    "barSuffix": "قطعة في السلة",
+    "orderTitle": "طلب جديد من",
+    "placeLabel": "المحافظة",
+    "feeLabel": "الشحن",
+    "qtyLabel": "الكمية",
+    "singleTitle": "طلب من",
+    "pickupAddress": "استلام من المحل — بدون عنوان توصيل",
+    "reviewNote": "⚠️ الأسعار والإجمالي للمراجعة فقط — المحل يراجع السعر والخصم والشحن ويؤكد الإجمالي النهائي قبل تأكيد الطلب.",
+    "demoNotice": "دي نسخة تجريبية للعرض: رقم واتساب المحل هنا رقم وهمي ومش هيفتح محادثة. عند تركيب القالب لمحلك بيتحط رقم واتساب محلك الحقيقي، والطلبات توصلك عليه بفاتورة كاملة.\n\nلو عايز تطلب القالب نفسه، دوس زر «اطلب قالبك الآن واتساب»."
+  },
   "shipping": [
     {
       "name": "القاهرة",
-      "cost": 40
+      "cost": 40,
+      "time": "1-2 يوم (تجريبي)"
     },
     {
       "name": "الجيزة",
-      "cost": 40
+      "cost": 40,
+      "time": "1-2 يوم (تجريبي)"
     },
     {
       "name": "الإسكندرية",
-      "cost": 60
+      "cost": 60,
+      "time": "2-3 أيام (تجريبي)"
     },
     {
       "name": "باقي المحافظات",
-      "cost": 80
+      "cost": 80,
+      "time": "3-5 أيام (تجريبي)"
     }
   ],
   "coupons": {
@@ -58,7 +84,8 @@ window.STORE_CONFIG = {
         "زيتي"
       ],
       "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "تيشرت قطن أساسي خفيف ومناسب كل يوم (وصف تجريبي)."
     },
     {
       "id": 2,
@@ -76,7 +103,8 @@ window.STORE_CONFIG = {
         "سماوي"
       ],
       "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "قميص كتان صيفي بأكمام طويلة (وصف تجريبي)."
     },
     {
       "id": 3,
@@ -94,7 +122,8 @@ window.STORE_CONFIG = {
         "أزرق غامق",
         "أسود"
       ],
-      "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
+      "description": "بنطلون جينز بقصة مستقيمة وخامة متينة (وصف تجريبي)."
     },
     {
       "id": 4,
@@ -114,7 +143,8 @@ window.STORE_CONFIG = {
         "أسود"
       ],
       "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "هودي شتوي مبطن بجيب أمامي وكابيشون (وصف تجريبي)."
     },
     {
       "id": 5,
@@ -131,7 +161,8 @@ window.STORE_CONFIG = {
         "وردي",
         "أخضر"
       ],
-      "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+      "description": "فستان صيفي خفيف بألوان هادية (وصف تجريبي)."
     },
     {
       "id": 6,
@@ -147,7 +178,8 @@ window.STORE_CONFIG = {
       "colors": [
         "أزرق"
       ],
-      "image": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80",
+      "description": "جاكيت جينز كلاسيك يتلبس على كل حاجة (وصف تجريبي)."
     },
     {
       "id": 7,
@@ -167,7 +199,8 @@ window.STORE_CONFIG = {
         "أسود"
       ],
       "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
-      "featured": true
+      "featured": true,
+      "description": "كوتشي رياضي مريح للمشي والجري الخفيف (وصف تجريبي)."
     },
     {
       "id": 8,
@@ -181,7 +214,8 @@ window.STORE_CONFIG = {
         "أسود",
         "بيج"
       ],
-      "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
+      "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80",
+      "description": "شنطة يد عملية بحجم مناسب لليومي (وصف تجريبي)."
     }
   ]
 };
