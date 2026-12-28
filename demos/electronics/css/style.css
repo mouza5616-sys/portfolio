@@ -204,3 +204,9 @@ body.cta-hidden #order-cta{display:none}
 }
 
 .hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
+
+.need-choice{border-color:#d92d20!important;box-shadow:0 0 0 3px rgba(217,45,32,.2);animation:needShake .3s}
+@keyframes needShake{25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+.cat-head{grid-column:1/-1;margin:18px 0 2px;font-size:22px;color:var(--primary);border-bottom:3px solid var(--accent);padding-bottom:6px}
+.cat-head span{font-size:14px;color:var(--muted,#667085);font-weight:700}
+@media(prefers-reduced-motion:reduce){.need-choice{animation:none}}

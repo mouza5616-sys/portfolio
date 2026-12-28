@@ -248,3 +248,9 @@ body{background:linear-gradient(180deg,#fffaf0 0,var(--bg) 420px)}
 .section-head h2::after{content:"";display:block;width:64px;height:4px;border-radius:99px;background:var(--accent);margin:10px auto 0}
 .pay-card,.guide-card,.review{box-shadow:0 10px 30px rgba(12,35,64,.08)}
 @media(prefers-reduced-motion:reduce){.card,.card .thumb img{transition:none}.card:hover{transform:none}}
+
+.need-choice{border-color:#d92d20!important;box-shadow:0 0 0 3px rgba(217,45,32,.2);animation:needShake .3s}
+@keyframes needShake{25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+.cat-head{grid-column:1/-1;margin:18px 0 2px;font-size:22px;color:var(--primary);border-bottom:3px solid var(--accent);padding-bottom:6px}
+.cat-head span{font-size:14px;color:var(--muted,#667085);font-weight:700}
+@media(prefers-reduced-motion:reduce){.need-choice{animation:none}}
