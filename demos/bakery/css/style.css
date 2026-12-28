@@ -160,3 +160,45 @@ img{max-width:100%}
  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* --- professional polish 2026-12-28 --- */
+html{-webkit-text-size-adjust:100%}
+body{font-size:16px}
+h1,h2,h3{letter-spacing:-.01em}
+button,input,select{font-size:16px}
+.btn,.chip,.header-actions button{min-height:44px}
+.logo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.header-in{min-width:0}
+.header-actions{flex-shrink:0}
+.toolbar select{max-width:100%}
+.card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.price{font-variant-numeric:tabular-nums}
+.about-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px;text-align:start}
+.about-points div{background:var(--card);border:1px solid #ece7db;border-radius:16px;padding:16px;box-shadow:var(--shadow-sm)}
+.about-points b{color:var(--primary);display:block;margin-bottom:4px}
+.about-points span{color:var(--muted);font-size:14.5px}
+.cart-line-total{font-weight:900;color:var(--primary);margin-top:6px}
+.remove-item{background:none;border:none;color:#b42318;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:6px 0}
+#order-cta{position:fixed;bottom:16px;inset-inline-end:16px;z-index:58;background:#075e54;color:#fff;padding:14px 18px;border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.28);font-family:system-ui;max-width:300px}
+#order-cta a{color:#fff;font-weight:900;text-decoration:none;font-size:17px}
+#order-cta .cta-price{font-size:13px;margin-top:6px;line-height:1.6}
+#order-cta .cta-close{position:absolute;top:6px;inset-inline-end:8px;background:none;border:none;color:#ffffffcc;font-size:18px;cursor:pointer;line-height:1;padding:6px}
+body.cta-hidden #order-cta{display:none}
+@media(max-width:820px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolbar input{min-width:0;flex:1 1 100%}
+ .toolbar select{flex:1 1 140px;min-width:0}
+ .hero-stats{gap:18px}
+ #order-cta{bottom:calc(88px + env(safe-area-inset-bottom));inset-inline-end:12px;max-width:min(270px,78vw);padding:12px 16px}
+ .wa-float{bottom:calc(88px + env(safe-area-inset-bottom));inset-inline-start:12px;padding:12px 16px}
+ .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+ .benefits{grid-template-columns:1fr 1fr}
+ .benefits>div{padding:14px}
+}
+@media(max-width:430px){
+ .benefits{grid-template-columns:1fr}
+ .card .row{flex-wrap:nowrap}
+ .row .btn{font-size:14px}
+ .fav{width:42px;flex-shrink:0}
+ .add-btn{flex-basis:42px!important}
+}
