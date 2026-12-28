@@ -8,8 +8,11 @@ document.documentElement.style.setProperty("--bg",C.colors.background);
 document.title=C.shopName+" | "+C.tagline;
 $("shopName").textContent=C.shopName; $("footerName").textContent=C.shopName; if($("footerName2"))$("footerName2").textContent=C.shopName;
 $("heroTitle").textContent="أهلًا بك في "+C.shopName; $("heroTagline").textContent=C.tagline;
-var waLink="https://wa.me/"+C.whatsapp;
-$("waFloat").href=waLink; if($("heroWa"))$("heroWa").href=waLink; if($("footerWa"))$("footerWa").href=waLink;
+var isDemoWa=/^20?1000000000$/.test(String(C.whatsapp||"").replace(/\D/g,""));
+function demoWaNotice(){alert("دي نسخة تجريبية للعرض: رقم واتساب المحل هنا رقم وهمي ومش هيفتح محادثة. عند تركيب القالب لمحلك بيتحط رقم واتساب محلك الحقيقي، والطلبات توصلك عليه بفاتورة كاملة.\n\nلو عايز تطلب القالب نفسه، دوس زر «اطلب قالبك الآن واتساب».")}
+function openWa(text){if(isDemoWa){demoWaNotice();return true}return window.open("https://wa.me/"+C.whatsapp+(text?"?text="+encodeURIComponent(text):""),"_blank","noopener")}
+var waLink=isDemoWa?"#":"https://wa.me/"+C.whatsapp;
+[$("waFloat"),$("heroWa"),$("footerWa")].forEach(function(a){if(!a)return;a.href=waLink;if(isDemoWa){a.removeAttribute("target");a.title="رقم واتساب تجريبي — يُستبدل برقم المحل عند التركيب";if(!/تجريبي/.test(a.textContent))a.textContent+=" (تجريبي)";a.addEventListener("click",function(e){e.preventDefault();demoWaNotice()})}});
 var heroP=C.products.find(function(x){return x.featured})||C.products[0];
 if($("heroImg")&&heroP){$("heroImg").onerror=function(){var alt=C.products.find(function(x){return x.image!==heroP.image});if(alt)this.src=alt.image};$("heroImg").src=heroP.image;$("heroImg").alt=heroP.name}
 if($("year"))$("year").textContent=new Date().getFullYear();
@@ -141,7 +144,7 @@ $("mWa").onclick=function(){
     ($("mSize").value?"\nالمقاس: "+$("mSize").value:"")+
     ($("mColor").value?"\nاللون: "+$("mColor").value:"")+
     "\nالكمية: "+$("mQty").value+"\nالإجمالي: "+money(current.price*(Math.min(99,Math.max(1,+$("mQty").value||1))))+"\n⚠️ الأسعار والإجمالي للمراجعة فقط — المحل يراجع السعر والخصم والشحن ويؤكد الإجمالي النهائي قبل تأكيد الطلب.";
-  window.open("https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent(msg),"_blank","noopener");
+  openWa(msg);
 };
 function closeModal(){$("modal").hidden=true;document.body.style.overflow=""}function closeDrawer(){$("drawer").hidden=true;document.body.style.overflow=""}
 $("modalClose").onclick=closeModal;
@@ -181,7 +184,7 @@ $("checkout").addEventListener("submit",function(e){
   lines.push("—","المجموع الفرعي: "+money(t.sub));
   if(t.disc)lines.push("الخصم ("+couponCode+"): −"+money(t.disc));
   lines.push("التوصيل/الرسوم: "+(t.ship?money(t.ship):"مجاني"),"الإجمالي: "+money(t.grand),"الدفع عند الاستلام","⚠️ الأسعار والإجمالي للمراجعة فقط — المحل يراجع السعر والخصم والشحن ويؤكد الإجمالي النهائي قبل تأكيد الطلب.");
-  var w=window.open("https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+  var w=openWa(lines.join("\n"));
   if(w){cart=[];couponCode=null;save(NS+"cart",cart);render();renderCart();closeDrawer()}
   else{$("formErr").textContent="المتصفح حظر نافذة واتساب — اسمح بالنوافذ المنبثقة وحاول تاني. سلتك محفوظة."}
 });
