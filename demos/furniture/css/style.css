@@ -256,3 +256,16 @@ body{background:linear-gradient(180deg,#fffaf0 0,var(--bg) 420px)}
 @media(prefers-reduced-motion:reduce){.need-choice{animation:none}}
 
 main[id],section[id]{scroll-margin-top:84px}
+
+/* contrast fix: readable button text (WCAG) */
+.btn.primary{background:linear-gradient(135deg,#0c2340,#17406e);border-color:#0c2340;color:#fff}
+.btn.primary:hover,.btn.primary:focus-visible{color:#fff}
+.btn{background:#fff;color:#0c2340}
+.btn.wa{background:#25d366;border-color:#1da851;color:#05351a}
+.btn.ghost{background:rgba(12,35,64,.35);color:#fff;border-color:#fff}
+.chip{background:#fff;color:#1c2430}
+.chip.on{background:linear-gradient(135deg,#0c2340,#17406e);color:#fff;border-color:#0c2340}
+.header-actions button{color:#fff}
+.qty button{color:#1c2430}
+.add-btn{color:#0c2340}
+button:focus-visible,a:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
