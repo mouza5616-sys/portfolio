@@ -1,4 +1,6 @@
 // إعدادات النسخة التجريبية — بيانات وهمية للعرض فقط، عدّل هذا الملف لبيانات العميل
+// المقاسات/الإضافات ممكن تكون نصًا أو {label, delta} وdelta فرق سعر الاختيار عن السعر الأساسي.
+// قسم plus: حد أدنى، مواعيد، فروع، مراحل حالة، وكود دخول اختياري (مقفول افتراضيًا).
 window.STORE_CONFIG = {
   "shopName": "صيدلية الشفاء (تجريبي)",
   "tagline": "نسخة تجريبية للعرض فقط — عناية ومستحضرات وفيتامينات، اطلب واتساب",
@@ -36,29 +38,95 @@ window.STORE_CONFIG = {
     {
       "name": "مدينتي",
       "cost": 20,
-      "time": "30-45 دقيقة (تجريبي)"
+      "time": "30-45 دقيقة (تجريبي)",
+      "etaMinutes": 45
     },
     {
       "name": "التجمع",
       "cost": 30,
-      "time": "35-50 دقيقة (تجريبي)"
+      "time": "35-50 دقيقة (تجريبي)",
+      "etaMinutes": 50
     },
     {
       "name": "الرحاب والشروق",
       "cost": 35,
-      "time": "40-60 دقيقة (تجريبي)"
+      "time": "40-60 دقيقة (تجريبي)",
+      "etaMinutes": 60
     },
     {
       "name": "استلام من الصيدلية",
       "cost": 0,
       "time": "جاهز للاستلام بعد التأكيد",
-      "pickup": true
+      "pickup": true,
+      "etaMinutes": 15
+    },
+    {
+      "name": "منطقة أخرى — أكمل والمحل يأكد الرسوم والوقت",
+      "cost": 0,
+      "time": "الرسوم والوقت يُؤكدان واتساب",
+      "etaMinutes": 0,
+      "unknownZone": true
     }
   ],
   "coupons": {
     "DEMO10": {
       "type": "percent",
       "value": 10
+    }
+  },
+  "plus": {
+    "minOrder": 100,
+    "prepMinutes": 15,
+    "hours": {
+      "open": "09:00",
+      "close": "23:59",
+      "note": "مواعيد تجريبية للعرض — تُضبط بمواعيد المحل الحقيقية عند التركيب (بتوقيت القاهرة)."
+    },
+    "branches": [
+      {
+        "name": "فرع مدينتي (تجريبي)",
+        "area": "عنوان تجريبي — يُستبدل ببيانات المحل عند التركيب",
+        "whatsapp": "201000000000",
+        "feeDelta": 0,
+        "etaDeltaMinutes": 0,
+        "etaDeltaDays": 0,
+        "hours": {
+          "open": "09:00",
+          "close": "23:59"
+        }
+      },
+      {
+        "name": "فرع التجمع (تجريبي)",
+        "area": "عنوان تجريبي — يُستبدل ببيانات المحل عند التركيب",
+        "whatsapp": "201000000000",
+        "feeDelta": 10,
+        "etaDeltaMinutes": 15,
+        "etaDeltaDays": 0,
+        "hours": {
+          "open": "10:00",
+          "close": "23:00"
+        }
+      }
+    ],
+    "stages": [
+      "وصل الطلب للصيدلية",
+      "بيتجهز للتوصيل",
+      "خرج مع التوصيل",
+      "تم الاستلام"
+    ],
+    "reorderLabel": "أعد طلب منتجات العناية",
+    "itemNotePlaceholder": "ملاحظة للمنتج ده بس: نوع بشرة، بديل لو خلص…",
+    "hubNote": "المعروض منتجات عناية ومستحضرات فقط — أدوية الروشتة لا تُطلب من هنا، والصيدلية بتأكد الطلب على واتساب. بياناتك محفوظة على جهازك بس.",
+    "access": {
+      "enabled": false,
+      "code": "DEMO-1234",
+      "param": "k",
+      "note": "كود تجريبي للعرض والقفل مقفول. عند التركيب يقدر صاحب المحل يفعّله ويغيّر الكود ويدوّره، وساعتها الروابط القديمة بتقف. حماية واجهة فقط وليست أمانًا حقيقيًا لأن الكود في كود الموقع."
+    },
+    "cutoff": {
+      "deliveryMinutes": 45,
+      "pickupMinutes": 15,
+      "note": "حد قطع تجريبي: التوصيل/الاستلام بيقف قبل قفل الفرع بالمدة دي — تُضبط عند التركيب."
     }
   },
   "products": [
@@ -69,8 +137,14 @@ window.STORE_CONFIG = {
       "price": 320,
       "oldPrice": 400,
       "sizes": [
-        "50 مل",
-        "100 مل"
+        {
+          "label": "50 مل",
+          "delta": 0
+        },
+        {
+          "label": "100 مل",
+          "delta": 220
+        }
       ],
       "colors": [
         "للبشرة الجافة",
@@ -101,12 +175,24 @@ window.STORE_CONFIG = {
       "price": 180,
       "oldPrice": 220,
       "sizes": [
-        "250 مل",
-        "500 مل"
+        {
+          "label": "250 مل",
+          "delta": 0
+        },
+        {
+          "label": "500 مل",
+          "delta": 140
+        }
       ],
       "colors": [
-        "بالأرجان",
-        "بجوز الهند"
+        {
+          "label": "بالأرجان",
+          "delta": 0
+        },
+        {
+          "label": "بجوز الهند",
+          "delta": 20
+        }
       ],
       "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
       "description": "شامبو بمكونات طبيعية، بالأرجان أو جوز الهند (وصف تجريبي)."
@@ -132,8 +218,14 @@ window.STORE_CONFIG = {
       "price": 260,
       "oldPrice": 0,
       "sizes": [
-        "30 كبسولة",
-        "60 كبسولة"
+        {
+          "label": "30 كبسولة",
+          "delta": 0
+        },
+        {
+          "label": "60 كبسولة",
+          "delta": 210
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=800&q=80",
@@ -146,12 +238,24 @@ window.STORE_CONFIG = {
       "price": 95,
       "oldPrice": 120,
       "sizes": [
-        "75 مل",
-        "100 مل"
+        {
+          "label": "75 مل",
+          "delta": 0
+        },
+        {
+          "label": "100 مل",
+          "delta": 25
+        }
       ],
       "colors": [
-        "نعناع",
-        "تبييض"
+        {
+          "label": "نعناع",
+          "delta": 0
+        },
+        {
+          "label": "تبييض",
+          "delta": 10
+        }
       ],
       "image": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
       "description": "معجون أسنان طبي، نعناع أو تبييض (وصف تجريبي)."
@@ -163,8 +267,14 @@ window.STORE_CONFIG = {
       "price": 650,
       "oldPrice": 800,
       "sizes": [
-        "50 مل",
-        "100 مل"
+        {
+          "label": "50 مل",
+          "delta": 0
+        },
+        {
+          "label": "100 مل",
+          "delta": 450
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
@@ -180,8 +290,14 @@ window.STORE_CONFIG = {
         "75 مل"
       ],
       "colors": [
-        "بالعسل",
-        "بالألوفيرا"
+        {
+          "label": "بالعسل",
+          "delta": 0
+        },
+        {
+          "label": "بالألوفيرا",
+          "delta": 15
+        }
       ],
       "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80",
       "description": "كريم يدين مرطب بالعسل أو الألوفيرا (وصف تجريبي)."

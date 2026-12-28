@@ -1,4 +1,6 @@
 // إعدادات النسخة التجريبية — بيانات وهمية للعرض فقط، عدّل هذا الملف لبيانات العميل
+// المقاسات/الإضافات ممكن تكون نصًا أو {label, delta} وdelta فرق سعر الاختيار عن السعر الأساسي.
+// قسم plus: حد أدنى، مواعيد، فروع، مراحل حالة، وكود دخول اختياري (مقفول افتراضيًا).
 window.STORE_CONFIG = {
   "shopName": "كافيه مزاج (تجريبي)",
   "tagline": "منيو تجريبي للعرض فقط — قهوة ومشروبات وحلويات، اطلب واتساب",
@@ -36,29 +38,95 @@ window.STORE_CONFIG = {
     {
       "name": "مدينتي",
       "cost": 15,
-      "time": "20-35 دقيقة (تجريبي)"
+      "time": "20-35 دقيقة (تجريبي)",
+      "etaMinutes": 35
     },
     {
       "name": "التجمع",
       "cost": 25,
-      "time": "25-40 دقيقة (تجريبي)"
+      "time": "25-40 دقيقة (تجريبي)",
+      "etaMinutes": 40
     },
     {
       "name": "الرحاب والشروق",
       "cost": 30,
-      "time": "30-45 دقيقة (تجريبي)"
+      "time": "30-45 دقيقة (تجريبي)",
+      "etaMinutes": 45
     },
     {
       "name": "استلام من الكافيه",
       "cost": 0,
       "time": "جاهز للاستلام بعد التأكيد",
-      "pickup": true
+      "pickup": true,
+      "etaMinutes": 10
+    },
+    {
+      "name": "منطقة أخرى — أكمل والمحل يأكد الرسوم والوقت",
+      "cost": 0,
+      "time": "الرسوم والوقت يُؤكدان واتساب",
+      "etaMinutes": 0,
+      "unknownZone": true
     }
   ],
   "coupons": {
     "DEMO10": {
       "type": "percent",
       "value": 10
+    }
+  },
+  "plus": {
+    "minOrder": 80,
+    "prepMinutes": 10,
+    "hours": {
+      "open": "08:00",
+      "close": "23:59",
+      "note": "مواعيد تجريبية للعرض — تُضبط بمواعيد المحل الحقيقية عند التركيب (بتوقيت القاهرة)."
+    },
+    "branches": [
+      {
+        "name": "فرع مدينتي (تجريبي)",
+        "area": "عنوان تجريبي — يُستبدل ببيانات المحل عند التركيب",
+        "whatsapp": "201000000000",
+        "feeDelta": 0,
+        "etaDeltaMinutes": 0,
+        "etaDeltaDays": 0,
+        "hours": {
+          "open": "08:00",
+          "close": "23:59"
+        }
+      },
+      {
+        "name": "فرع التجمع (تجريبي)",
+        "area": "عنوان تجريبي — يُستبدل ببيانات المحل عند التركيب",
+        "whatsapp": "201000000000",
+        "feeDelta": 10,
+        "etaDeltaMinutes": 10,
+        "etaDeltaDays": 0,
+        "hours": {
+          "open": "09:00",
+          "close": "23:00"
+        }
+      }
+    ],
+    "stages": [
+      "وصل الطلب للكافيه",
+      "المشروب بيتحضّر",
+      "خرج مع التوصيل",
+      "تم الاستلام"
+    ],
+    "reorderLabel": "كرّر مشروبك المعتاد",
+    "itemNotePlaceholder": "ملاحظة للمشروب ده بس: سكر أقل، لبن شوفان…",
+    "hubNote": "بياناتك وطلباتك محفوظة على جهازك بس، والكافيه بيأكد الطلب على واتساب.",
+    "access": {
+      "enabled": false,
+      "code": "DEMO-1234",
+      "param": "k",
+      "note": "كود تجريبي للعرض والقفل مقفول. عند التركيب يقدر صاحب المحل يفعّله ويغيّر الكود ويدوّره، وساعتها الروابط القديمة بتقف. حماية واجهة فقط وليست أمانًا حقيقيًا لأن الكود في كود الموقع."
+    },
+    "cutoff": {
+      "deliveryMinutes": 30,
+      "pickupMinutes": 15,
+      "note": "حد قطع تجريبي: التوصيل/الاستلام بيقف قبل قفل الفرع بالمدة دي — تُضبط عند التركيب."
     }
   },
   "products": [
@@ -69,8 +137,14 @@ window.STORE_CONFIG = {
       "price": 45,
       "oldPrice": 0,
       "sizes": [
-        "سنجل",
-        "دبل"
+        {
+          "label": "سنجل",
+          "delta": 0
+        },
+        {
+          "label": "دبل",
+          "delta": 20
+        }
       ],
       "colors": [
         "بدون سكر",
@@ -87,12 +161,24 @@ window.STORE_CONFIG = {
       "price": 70,
       "oldPrice": 85,
       "sizes": [
-        "وسط",
-        "كبير"
+        {
+          "label": "وسط",
+          "delta": 0
+        },
+        {
+          "label": "كبير",
+          "delta": 15
+        }
       ],
       "colors": [
-        "لبن عادي",
-        "لبن شوفان"
+        {
+          "label": "لبن عادي",
+          "delta": 0
+        },
+        {
+          "label": "لبن شوفان",
+          "delta": 20
+        }
       ],
       "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80",
       "featured": true,
@@ -105,12 +191,24 @@ window.STORE_CONFIG = {
       "price": 80,
       "oldPrice": 0,
       "sizes": [
-        "وسط",
-        "كبير"
+        {
+          "label": "وسط",
+          "delta": 0
+        },
+        {
+          "label": "كبير",
+          "delta": 15
+        }
       ],
       "colors": [
-        "لبن عادي",
-        "لبن لوز"
+        {
+          "label": "لبن عادي",
+          "delta": 0
+        },
+        {
+          "label": "لبن لوز",
+          "delta": 20
+        }
       ],
       "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80",
       "description": "لاتيه بصوص كراميل ولبن مبخر (وصف تجريبي)."
@@ -122,8 +220,14 @@ window.STORE_CONFIG = {
       "price": 75,
       "oldPrice": 90,
       "sizes": [
-        "وسط",
-        "كبير"
+        {
+          "label": "وسط",
+          "delta": 0
+        },
+        {
+          "label": "كبير",
+          "delta": 15
+        }
       ],
       "colors": [
         "سكر عادي",
@@ -140,8 +244,14 @@ window.STORE_CONFIG = {
       "price": 65,
       "oldPrice": 0,
       "sizes": [
-        "وسط",
-        "كبير"
+        {
+          "label": "وسط",
+          "delta": 0
+        },
+        {
+          "label": "كبير",
+          "delta": 15
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=800&q=80",
@@ -154,12 +264,24 @@ window.STORE_CONFIG = {
       "price": 70,
       "oldPrice": 0,
       "sizes": [
-        "وسط",
-        "كبير"
+        {
+          "label": "وسط",
+          "delta": 0
+        },
+        {
+          "label": "كبير",
+          "delta": 15
+        }
       ],
       "colors": [
-        "بكريمة",
-        "بدون كريمة"
+        {
+          "label": "بكريمة",
+          "delta": 15
+        },
+        {
+          "label": "بدون كريمة",
+          "delta": 0
+        }
       ],
       "image": "https://images.unsplash.com/photo-1542990253-a781e04c0082?auto=format&fit=crop&w=800&q=80",
       "description": "شوكولاتة ساخنة باللبن، بكريمة أو بدون (وصف تجريبي)."
@@ -172,9 +294,18 @@ window.STORE_CONFIG = {
       "oldPrice": 65,
       "sizes": [],
       "colors": [
-        "سادة",
-        "شوكولاتة",
-        "جبنة"
+        {
+          "label": "سادة",
+          "delta": 0
+        },
+        {
+          "label": "شوكولاتة",
+          "delta": 10
+        },
+        {
+          "label": "جبنة",
+          "delta": 10
+        }
       ],
       "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
       "description": "كرواسون زبدة سادة أو شوكولاتة أو جبنة (وصف تجريبي)."
@@ -186,8 +317,14 @@ window.STORE_CONFIG = {
       "price": 60,
       "oldPrice": 0,
       "sizes": [
-        "قطعة",
-        "علبة 4 قطع"
+        {
+          "label": "قطعة",
+          "delta": 0
+        },
+        {
+          "label": "علبة 4 قطع",
+          "delta": 180
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",

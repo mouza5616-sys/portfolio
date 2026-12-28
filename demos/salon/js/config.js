@@ -1,4 +1,6 @@
 // إعدادات النسخة التجريبية — بيانات وهمية للعرض فقط، عدّل هذا الملف لبيانات العميل
+// المقاسات/الإضافات ممكن تكون نصًا أو {label, delta} وdelta فرق سعر الاختيار عن السعر الأساسي.
+// قسم plus: حد أدنى، مواعيد، فروع، مراحل حالة، وكود دخول اختياري (مقفول افتراضيًا).
 window.STORE_CONFIG = {
   "shopName": "صالون الأناقة (تجريبي)",
   "tagline": "نسخة تجريبية للعرض فقط — خدمات وحجز مواعيد واتساب",
@@ -38,23 +40,88 @@ window.STORE_CONFIG = {
       "name": "حجز في الصالون",
       "cost": 0,
       "time": "الميعاد يُؤكد واتساب",
-      "pickup": true
+      "pickup": true,
+      "etaMinutes": 0
     },
     {
       "name": "خدمة منزلية — مدينتي",
       "cost": 100,
-      "time": "الميعاد يُؤكد واتساب"
+      "time": "الميعاد يُؤكد واتساب",
+      "etaMinutes": 0
     },
     {
       "name": "خدمة منزلية — التجمع",
       "cost": 150,
-      "time": "الميعاد يُؤكد واتساب"
+      "time": "الميعاد يُؤكد واتساب",
+      "etaMinutes": 0
+    },
+    {
+      "name": "مكان آخر — أكمل والصالون يأكد الرسوم والميعاد",
+      "cost": 0,
+      "time": "الرسوم والميعاد يُؤكدان واتساب",
+      "etaMinutes": 0,
+      "unknownZone": true
     }
   ],
   "coupons": {
     "DEMO10": {
       "type": "percent",
       "value": 10
+    }
+  },
+  "plus": {
+    "minOrder": 0,
+    "prepMinutes": 0,
+    "hours": {
+      "open": "11:00",
+      "close": "22:00",
+      "note": "مواعيد تجريبية للعرض — تُضبط بمواعيد المحل الحقيقية عند التركيب (بتوقيت القاهرة)."
+    },
+    "branches": [
+      {
+        "name": "فرع مدينتي (تجريبي)",
+        "area": "عنوان تجريبي — يُستبدل ببيانات المحل عند التركيب",
+        "whatsapp": "201000000000",
+        "feeDelta": 0,
+        "etaDeltaMinutes": 0,
+        "etaDeltaDays": 0,
+        "hours": {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      },
+      {
+        "name": "فرع التجمع (تجريبي)",
+        "area": "عنوان تجريبي — يُستبدل ببيانات المحل عند التركيب",
+        "whatsapp": "201000000000",
+        "feeDelta": 50,
+        "etaDeltaMinutes": 0,
+        "etaDeltaDays": 0,
+        "hours": {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      }
+    ],
+    "stages": [
+      "وصل طلب الحجز",
+      "الصالون بيأكد الميعاد",
+      "قرب ميعادك",
+      "تمت الخدمة"
+    ],
+    "reorderLabel": "احجز نفس الخدمة تاني",
+    "itemNotePlaceholder": "ملاحظة للخدمة دي بس: حساسية صبغة، متخصصة مفضلة…",
+    "hubNote": "حجوزاتك وبياناتك محفوظة على جهازك بس، والميعاد النهائي بيأكده الصالون على واتساب.",
+    "access": {
+      "enabled": false,
+      "code": "DEMO-1234",
+      "param": "k",
+      "note": "كود تجريبي للعرض والقفل مقفول. عند التركيب يقدر صاحب المحل يفعّله ويغيّر الكود ويدوّره، وساعتها الروابط القديمة بتقف. حماية واجهة فقط وليست أمانًا حقيقيًا لأن الكود في كود الموقع."
+    },
+    "cutoff": {
+      "deliveryMinutes": 60,
+      "pickupMinutes": 60,
+      "note": "حد قطع تجريبي: التوصيل/الاستلام بيقف قبل قفل الفرع بالمدة دي — تُضبط عند التركيب."
     }
   },
   "products": [
@@ -68,8 +135,14 @@ window.STORE_CONFIG = {
         "45 دقيقة"
       ],
       "colors": [
-        "قص فقط",
-        "قص وسيشوار"
+        {
+          "label": "قص فقط",
+          "delta": 0
+        },
+        {
+          "label": "قص وسيشوار",
+          "delta": 100
+        }
       ],
       "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
       "featured": true,
@@ -85,8 +158,14 @@ window.STORE_CONFIG = {
         "ساعتين"
       ],
       "colors": [
-        "لون واحد",
-        "هايلايت"
+        {
+          "label": "لون واحد",
+          "delta": 0
+        },
+        {
+          "label": "هايلايت",
+          "delta": 300
+        }
       ],
       "image": "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80",
       "featured": true,
@@ -115,8 +194,14 @@ window.STORE_CONFIG = {
         "ساعة"
       ],
       "colors": [
-        "عادي",
-        "جيل"
+        {
+          "label": "عادي",
+          "delta": 0
+        },
+        {
+          "label": "جيل",
+          "delta": 120
+        }
       ],
       "image": "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80",
       "description": "مانيكير وباديكير عادي أو جيل (وصف تجريبي)."
@@ -131,8 +216,14 @@ window.STORE_CONFIG = {
         "ساعة"
       ],
       "colors": [
-        "عادي",
-        "هيدرافيشيال"
+        {
+          "label": "عادي",
+          "delta": 0
+        },
+        {
+          "label": "هيدرافيشيال",
+          "delta": 200
+        }
       ],
       "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80",
       "featured": true,
@@ -161,8 +252,14 @@ window.STORE_CONFIG = {
         "3 ساعات"
       ],
       "colors": [
-        "مع تجربة",
-        "بدون تجربة"
+        {
+          "label": "مع تجربة",
+          "delta": 400
+        },
+        {
+          "label": "بدون تجربة",
+          "delta": 0
+        }
       ],
       "image": "https://images.unsplash.com/photo-1457972729786-0411a3b2b626?auto=format&fit=crop&w=800&q=80",
       "description": "ميك أب عروسة مع تجربة أو بدون، حجز مبكر (وصف تجريبي)."
@@ -177,8 +274,14 @@ window.STORE_CONFIG = {
         "30 دقيقة"
       ],
       "colors": [
-        "حلاقة فقط",
-        "حلاقة وبخار"
+        {
+          "label": "حلاقة فقط",
+          "delta": 0
+        },
+        {
+          "label": "حلاقة وبخار",
+          "delta": 60
+        }
       ],
       "image": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80",
       "description": "حلاقة وتحديد دقن، حلاقة فقط أو حلاقة وبخار (وصف تجريبي)."

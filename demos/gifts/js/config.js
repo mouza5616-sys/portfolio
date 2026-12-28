@@ -1,4 +1,6 @@
 // إعدادات النسخة التجريبية — بيانات وهمية للعرض فقط، عدّل هذا الملف لبيانات العميل
+// المقاسات/الإضافات ممكن تكون نصًا أو {label, delta} وdelta فرق سعر الاختيار عن السعر الأساسي.
+// قسم plus: حد أدنى، مواعيد، فروع، مراحل حالة، وكود دخول اختياري (مقفول افتراضيًا).
 window.STORE_CONFIG = {
   "shopName": "ورد وهدايا (تجريبي)",
   "tagline": "نسخة تجريبية للعرض فقط — بوكيهات وبوكسات هدايا، اطلب واتساب",
@@ -36,29 +38,95 @@ window.STORE_CONFIG = {
     {
       "name": "مدينتي",
       "cost": 20,
-      "time": "في نفس اليوم بعد التأكيد (تجريبي)"
+      "time": "في نفس اليوم بعد التأكيد (تجريبي)",
+      "etaMinutes": 240
     },
     {
       "name": "التجمع",
       "cost": 30,
-      "time": "في نفس اليوم بعد التأكيد (تجريبي)"
+      "time": "في نفس اليوم بعد التأكيد (تجريبي)",
+      "etaMinutes": 240
     },
     {
       "name": "الرحاب والشروق",
       "cost": 35,
-      "time": "في نفس اليوم بعد التأكيد (تجريبي)"
+      "time": "في نفس اليوم بعد التأكيد (تجريبي)",
+      "etaMinutes": 300
     },
     {
       "name": "استلام من المحل",
       "cost": 0,
       "time": "جاهز للاستلام بعد التأكيد",
-      "pickup": true
+      "pickup": true,
+      "etaMinutes": 60
+    },
+    {
+      "name": "منطقة أخرى — أكمل والمحل يأكد الرسوم والوقت",
+      "cost": 0,
+      "time": "الرسوم والوقت يُؤكدان واتساب",
+      "etaMinutes": 0,
+      "unknownZone": true
     }
   ],
   "coupons": {
     "DEMO10": {
       "type": "percent",
       "value": 10
+    }
+  },
+  "plus": {
+    "minOrder": 150,
+    "prepMinutes": 60,
+    "hours": {
+      "open": "09:00",
+      "close": "22:00",
+      "note": "مواعيد تجريبية للعرض — تُضبط بمواعيد المحل الحقيقية عند التركيب (بتوقيت القاهرة)."
+    },
+    "branches": [
+      {
+        "name": "فرع مدينتي (تجريبي)",
+        "area": "عنوان تجريبي — يُستبدل ببيانات المحل عند التركيب",
+        "whatsapp": "201000000000",
+        "feeDelta": 0,
+        "etaDeltaMinutes": 0,
+        "etaDeltaDays": 0,
+        "hours": {
+          "open": "09:00",
+          "close": "22:00"
+        }
+      },
+      {
+        "name": "فرع التجمع (تجريبي)",
+        "area": "عنوان تجريبي — يُستبدل ببيانات المحل عند التركيب",
+        "whatsapp": "201000000000",
+        "feeDelta": 15,
+        "etaDeltaMinutes": 30,
+        "etaDeltaDays": 0,
+        "hours": {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      }
+    ],
+    "stages": [
+      "وصل الطلب للمحل",
+      "الهدية بتتجهز",
+      "خرجت مع التوصيل",
+      "تم التسليم"
+    ],
+    "reorderLabel": "كرّر هدية آخر مرة",
+    "itemNotePlaceholder": "ملاحظة للهدية دي بس: نص كارت الإهداء، ميعاد التسليم…",
+    "hubNote": "بياناتك وطلباتك محفوظة على جهازك بس، والمحل بيأكد ميعاد التسليم على واتساب. عنوان المُهدى إليه اكتبه في ملاحظات الطلب.",
+    "access": {
+      "enabled": false,
+      "code": "DEMO-1234",
+      "param": "k",
+      "note": "كود تجريبي للعرض والقفل مقفول. عند التركيب يقدر صاحب المحل يفعّله ويغيّر الكود ويدوّره، وساعتها الروابط القديمة بتقف. حماية واجهة فقط وليست أمانًا حقيقيًا لأن الكود في كود الموقع."
+    },
+    "cutoff": {
+      "deliveryMinutes": 120,
+      "pickupMinutes": 60,
+      "note": "حد قطع تجريبي: التوصيل/الاستلام بيقف قبل قفل الفرع بالمدة دي — تُضبط عند التركيب."
     }
   },
   "products": [
@@ -69,12 +137,24 @@ window.STORE_CONFIG = {
       "price": 650,
       "oldPrice": 800,
       "sizes": [
-        "12 وردة",
-        "24 وردة"
+        {
+          "label": "12 وردة",
+          "delta": 0
+        },
+        {
+          "label": "24 وردة",
+          "delta": 550
+        }
       ],
       "colors": [
-        "مع كارت إهداء",
-        "بدون كارت"
+        {
+          "label": "مع كارت إهداء",
+          "delta": 40
+        },
+        {
+          "label": "بدون كارت",
+          "delta": 0
+        }
       ],
       "image": "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
       "featured": true,
@@ -87,8 +167,14 @@ window.STORE_CONFIG = {
       "price": 550,
       "oldPrice": 0,
       "sizes": [
-        "10 وردات",
-        "20 وردة"
+        {
+          "label": "10 وردات",
+          "delta": 0
+        },
+        {
+          "label": "20 وردة",
+          "delta": 450
+        }
       ],
       "colors": [
         "وردي",
@@ -105,12 +191,24 @@ window.STORE_CONFIG = {
       "price": 900,
       "oldPrice": 1100,
       "sizes": [
-        "وسط",
-        "كبير"
+        {
+          "label": "وسط",
+          "delta": 0
+        },
+        {
+          "label": "كبير",
+          "delta": 350
+        }
       ],
       "colors": [
-        "مع ورد",
-        "بدون ورد"
+        {
+          "label": "مع ورد",
+          "delta": 180
+        },
+        {
+          "label": "بدون ورد",
+          "delta": 0
+        }
       ],
       "image": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80",
       "featured": true,
@@ -123,8 +221,14 @@ window.STORE_CONFIG = {
       "price": 750,
       "oldPrice": 0,
       "sizes": [
-        "وسط",
-        "كبير"
+        {
+          "label": "وسط",
+          "delta": 0
+        },
+        {
+          "label": "كبير",
+          "delta": 300
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80",
@@ -137,8 +241,14 @@ window.STORE_CONFIG = {
       "price": 350,
       "oldPrice": 450,
       "sizes": [
-        "صغيرة",
-        "متوسطة"
+        {
+          "label": "صغيرة",
+          "delta": 0
+        },
+        {
+          "label": "متوسطة",
+          "delta": 150
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80",
@@ -151,8 +261,14 @@ window.STORE_CONFIG = {
       "price": 480,
       "oldPrice": 600,
       "sizes": [
-        "60 سم",
-        "100 سم"
+        {
+          "label": "60 سم",
+          "delta": 0
+        },
+        {
+          "label": "100 سم",
+          "delta": 320
+        }
       ],
       "colors": [
         "بني",
@@ -169,8 +285,14 @@ window.STORE_CONFIG = {
       "price": 700,
       "oldPrice": 0,
       "sizes": [
-        "وسط",
-        "كبيرة"
+        {
+          "label": "وسط",
+          "delta": 0
+        },
+        {
+          "label": "كبيرة",
+          "delta": 300
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=800&q=80",
@@ -183,8 +305,14 @@ window.STORE_CONFIG = {
       "price": 220,
       "oldPrice": 280,
       "sizes": [
-        "صغيرة",
-        "كبيرة"
+        {
+          "label": "صغيرة",
+          "delta": 0
+        },
+        {
+          "label": "كبيرة",
+          "delta": 130
+        }
       ],
       "colors": [
         "فانيليا",

@@ -1,4 +1,6 @@
 // إعدادات النسخة التجريبية — بيانات وهمية للعرض فقط، عدّل هذا الملف لبيانات العميل
+// المقاسات/الإضافات ممكن تكون نصًا أو {label, delta} وdelta فرق سعر الاختيار عن السعر الأساسي.
+// قسم plus: حد أدنى، مواعيد، فروع، مراحل حالة، وكود دخول اختياري (مقفول افتراضيًا).
 window.STORE_CONFIG = {
   "shopName": "سوبر ماركت الخير (تجريبي)",
   "tagline": "نسخة تجريبية للعرض فقط — بقالة ومنتجات يومية، اطلب واتساب",
@@ -36,29 +38,95 @@ window.STORE_CONFIG = {
     {
       "name": "مدينتي",
       "cost": 20,
-      "time": "30-60 دقيقة (تجريبي)"
+      "time": "30-60 دقيقة (تجريبي)",
+      "etaMinutes": 60
     },
     {
       "name": "التجمع",
       "cost": 30,
-      "time": "45-75 دقيقة (تجريبي)"
+      "time": "45-75 دقيقة (تجريبي)",
+      "etaMinutes": 75
     },
     {
       "name": "الرحاب والشروق",
       "cost": 35,
-      "time": "60-90 دقيقة (تجريبي)"
+      "time": "60-90 دقيقة (تجريبي)",
+      "etaMinutes": 90
     },
     {
       "name": "استلام من السوبر ماركت",
       "cost": 0,
       "time": "جاهز للاستلام بعد التأكيد",
-      "pickup": true
+      "pickup": true,
+      "etaMinutes": 30
+    },
+    {
+      "name": "منطقة أخرى — أكمل والمحل يأكد الرسوم والوقت",
+      "cost": 0,
+      "time": "الرسوم والوقت يُؤكدان واتساب",
+      "etaMinutes": 0,
+      "unknownZone": true
     }
   ],
   "coupons": {
     "DEMO10": {
       "type": "percent",
       "value": 10
+    }
+  },
+  "plus": {
+    "minOrder": 150,
+    "prepMinutes": 30,
+    "hours": {
+      "open": "08:00",
+      "close": "23:59",
+      "note": "مواعيد تجريبية للعرض — تُضبط بمواعيد المحل الحقيقية عند التركيب (بتوقيت القاهرة)."
+    },
+    "branches": [
+      {
+        "name": "فرع مدينتي (تجريبي)",
+        "area": "عنوان تجريبي — يُستبدل ببيانات المحل عند التركيب",
+        "whatsapp": "201000000000",
+        "feeDelta": 0,
+        "etaDeltaMinutes": 0,
+        "etaDeltaDays": 0,
+        "hours": {
+          "open": "08:00",
+          "close": "23:59"
+        }
+      },
+      {
+        "name": "فرع التجمع (تجريبي)",
+        "area": "عنوان تجريبي — يُستبدل ببيانات المحل عند التركيب",
+        "whatsapp": "201000000000",
+        "feeDelta": 10,
+        "etaDeltaMinutes": 15,
+        "etaDeltaDays": 0,
+        "hours": {
+          "open": "09:00",
+          "close": "23:00"
+        }
+      }
+    ],
+    "stages": [
+      "وصل الطلب للسوبر ماركت",
+      "الطلب بيتجمّع",
+      "خرج مع التوصيل",
+      "تم الاستلام"
+    ],
+    "reorderLabel": "كرّر طلب البقالة الأسبوعي",
+    "itemNotePlaceholder": "ملاحظة للصنف ده بس: بديل لو خلص، تاريخ صلاحية بعيد…",
+    "hubNote": "بياناتك وطلباتك محفوظة على جهازك بس، والسوبر ماركت بيأكد الأصناف والبدائل على واتساب.",
+    "access": {
+      "enabled": false,
+      "code": "DEMO-1234",
+      "param": "k",
+      "note": "كود تجريبي للعرض والقفل مقفول. عند التركيب يقدر صاحب المحل يفعّله ويغيّر الكود ويدوّره، وساعتها الروابط القديمة بتقف. حماية واجهة فقط وليست أمانًا حقيقيًا لأن الكود في كود الموقع."
+    },
+    "cutoff": {
+      "deliveryMinutes": 60,
+      "pickupMinutes": 30,
+      "note": "حد قطع تجريبي: التوصيل/الاستلام بيقف قبل قفل الفرع بالمدة دي — تُضبط عند التركيب."
     }
   },
   "products": [
@@ -69,8 +137,14 @@ window.STORE_CONFIG = {
       "price": 38,
       "oldPrice": 45,
       "sizes": [
-        "1 كيلو",
-        "5 كيلو"
+        {
+          "label": "1 كيلو",
+          "delta": 0
+        },
+        {
+          "label": "5 كيلو",
+          "delta": 140
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
@@ -84,8 +158,14 @@ window.STORE_CONFIG = {
       "price": 95,
       "oldPrice": 115,
       "sizes": [
-        "1 لتر",
-        "3 لتر"
+        {
+          "label": "1 لتر",
+          "delta": 0
+        },
+        {
+          "label": "3 لتر",
+          "delta": 175
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80",
@@ -98,8 +178,14 @@ window.STORE_CONFIG = {
       "price": 42,
       "oldPrice": 0,
       "sizes": [
-        "1 لتر",
-        "1.5 لتر"
+        {
+          "label": "1 لتر",
+          "delta": 0
+        },
+        {
+          "label": "1.5 لتر",
+          "delta": 18
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80",
@@ -113,8 +199,14 @@ window.STORE_CONFIG = {
       "price": 85,
       "oldPrice": 100,
       "sizes": [
-        "نص كيلو",
-        "كيلو"
+        {
+          "label": "نص كيلو",
+          "delta": 0
+        },
+        {
+          "label": "كيلو",
+          "delta": 80
+        }
       ],
       "colors": [
         "ملح خفيف",
@@ -161,8 +253,14 @@ window.STORE_CONFIG = {
       "price": 210,
       "oldPrice": 0,
       "sizes": [
-        "3 كيلو",
-        "6 كيلو"
+        {
+          "label": "3 كيلو",
+          "delta": 0
+        },
+        {
+          "label": "6 كيلو",
+          "delta": 190
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=800&q=80",
@@ -175,8 +273,14 @@ window.STORE_CONFIG = {
       "price": 65,
       "oldPrice": 80,
       "sizes": [
-        "قطعة",
-        "علبة 6"
+        {
+          "label": "قطعة",
+          "delta": 0
+        },
+        {
+          "label": "علبة 6",
+          "delta": 320
+        }
       ],
       "colors": [],
       "image": "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80",
