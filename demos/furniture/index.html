@@ -19,14 +19,14 @@
 </head>
 <body>
 <a class="skip" href="#products">تخطي إلى المنتجات</a>
-<div class="announce" id="demoAnnounce">🎁 عرض تجريبي: كود DEMO10 خصم 10% — نسخة عرض، البيانات وهمية <button class="announce-close" id="announceClose" aria-label="إخفاء إشعار النسخة التجريبية">×</button></div>
+<div class="announce" id="demoAnnounce">🎁 عرض تجريبي: كود DEMO10 خصم 10% — نسخة عرض، البيانات وهمية <button type="button" class="announce-close" id="announceClose" aria-label="إخفاء إشعار النسخة التجريبية">×</button></div>
 <header class="header">
   <div class="container header-in">
     <div class="logo" id="shopName">متجر</div>
     <nav class="nav" aria-label="التنقل الرئيسي"><a href="#products">المنتجات</a><a href="#deals">العروض</a><a href="#guide">دليل المقاسات</a><a href="#payment">الدفع</a><a href="#how">إزاي تطلب</a><a href="#faq">أسئلة شائعة</a><a href="#about">عن المتجر</a></nav>
     <div class="header-actions">
-      <button id="favBtn" aria-label="المفضلة">♥ <span id="favCount">0</span></button>
-      <button id="cartBtn" aria-label="سلة التسوق">🛒 <span id="cartCount">0</span></button>
+      <button type="button" id="favBtn" aria-label="المفضلة">♥ <span id="favCount">0</span></button>
+      <button type="button" id="cartBtn" aria-label="سلة التسوق">🛒 <span id="cartCount">0</span></button>
     </div>
   </div>
 </header>
@@ -140,35 +140,35 @@
 
 <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="modal-card">
-    <button class="close" id="modalClose" aria-label="إغلاق">×</button>
+    <button type="button" class="close" id="modalClose" aria-label="إغلاق">×</button>
     <img id="mImg" alt="">
     <h3 id="mName"></h3><p id="mDesc" class="muted"></p><p id="mMat" class="muted"></p><p id="mPrice" class="price"></p><p id="mTotal" class="muted"></p>
     <label>المقاس <select id="mSize"></select></label>
     <label>اللون <select id="mColor"></select></label>
-    <label>الكمية <input id="mQty" type="number" min="1" max="99" value="1"></label>
-    <div class="row"><button class="btn primary" id="mAdd">أضف للسلة</button><button class="btn wa" id="mWa">اطلب واتساب</button><button class="fav" id="mFav" aria-label="المفضلة">♥</button></div>
+    <label>الكمية <input id="mQty" type="number" aria-label="الكمية" min="1" max="99" value="1"></label>
+    <div class="row"><button type="button" class="btn primary" id="mAdd">أضف للسلة</button><button type="button" class="btn wa" id="mWa">اطلب واتساب</button><button type="button" class="fav" id="mFav" aria-label="المفضلة">♥</button></div>
   </div>
 </div>
 
-<aside id="drawer" class="drawer" hidden aria-label="سلة التسوق">
-  <button class="close" id="drawerClose" aria-label="إغلاق">×</button>
+<aside id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-label="سلة التسوق">
+  <button type="button" class="close" id="drawerClose" aria-label="إغلاق">×</button>
   <h3>🛒 سلة التسوق</h3>
   <div id="cartItems"></div>
   <div class="ship-progress" id="shipProgress" hidden><span id="shipMsg"></span><div class="bar"><div class="fill" id="shipFill"></div></div></div>
-  <div class="coupon row"><input id="coupon" placeholder="كود الخصم (جرّب DEMO10)" aria-label="كود الخصم"><button class="btn" id="applyCoupon">تطبيق</button></div>
+  <div class="coupon row"><input id="coupon" maxlength="30" autocomplete="off" placeholder="كود الخصم (جرّب DEMO10)" aria-label="كود الخصم"><button type="button" class="btn" id="applyCoupon">تطبيق</button></div>
   <p id="couponMsg" class="muted" aria-live="polite"></p>
   <label>منطقة التوصيل / المحافظة <select id="gov"></select></label>
   <div class="totals">
     <p><span>المجموع الفرعي</span><b id="subTotal">0</b></p>
     <p><span>الخصم</span><b id="discount">0</b></p>
     <p><span>الشحن</span><b id="shipping">0</b></p>
-    <p class="grand"><span>الإجمالي</span><b id="grandTotal">0</b></p>
+    <p class="grand"><span>الإجمالي</span><b id="grandTotal">0</b></p><p class="muted" style="font-size:13px">الأسعار والإجمالي للمراجعة — المحل يؤكد السعر والخصم والشحن قبل تأكيد الطلب.</p>
   </div>
   <form id="checkout">
-    <input id="cName" required placeholder="الاسم الكامل" autocomplete="name">
-    <input id="cPhone" required inputmode="tel" placeholder="رقم الهاتف (واتساب)" autocomplete="tel">
-    <input id="cAddress" required placeholder="العنوان بالتفصيل" autocomplete="street-address">
-    <input id="cNotes" placeholder="ملاحظات (اختياري): لون بديل، ميعاد مفضل…" maxlength="250">
+    <input id="cName" required maxlength="80" aria-label="الاسم الكامل" placeholder="الاسم الكامل" autocomplete="name">
+    <input id="cPhone" required maxlength="20" aria-label="رقم الهاتف واتساب" inputmode="tel" placeholder="رقم الهاتف (واتساب)" autocomplete="tel">
+    <input id="cAddress" required maxlength="200" aria-label="العنوان بالتفصيل" placeholder="العنوان بالتفصيل" autocomplete="street-address">
+    <input id="cNotes" aria-label="ملاحظات اختيارية" placeholder="ملاحظات (اختياري): لون بديل، ميعاد مفضل…" maxlength="250">
     <fieldset class="pay-choose"><legend>طريقة الدفع</legend>
       <label><input type="radio" name="pay" value="cod" checked> 💵 الدفع عند الاستلام بعد المعاينة</label>
       <label><input type="radio" name="pay" value="vodafone"> 📱 فودافون كاش</label>
@@ -183,13 +183,13 @@
 
 <div class="order-bar" id="orderBar">
   <div class="sum"><span id="orderBarCount">0 منتج</span><span id="orderBarTotal" style="font-size:17px;color:var(--primary);font-weight:900"></span></div>
-  <button class="btn primary" id="orderBarBtn">عرض السلة وإتمام الطلب 🛒</button>
+  <button type="button" class="btn primary" id="orderBarBtn">عرض السلة وإتمام الطلب 🛒</button>
 </div>
 
-<button id="toTop" class="to-top" aria-label="العودة لأعلى الصفحة" hidden>↑</button>
+<button type="button" id="toTop" class="to-top" aria-label="العودة لأعلى الصفحة" hidden>↑</button>
 <a id="waFloat" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل واتساب">💬 واتساب</a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="order-cta"><button class="cta-close" id="ctaClose" aria-label="إخفاء عرض القالب">×</button>
+<div id="order-cta"><button type="button" class="cta-close" id="ctaClose" aria-label="إخفاء عرض القالب">×</button>
 <a href="https://wa.me/201018163441?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%82%D8%A7%D9%84%D8%A8%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%AC%D8%A7%D9%87%D8%B2%20%D9%84%D9%85%D8%AD%D9%84%D9%8A.%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" target="_blank" rel="noopener" >اطلب قالبك الآن واتساب</a>
 <div class="cta-price">1000 جنيه للمحلات المصرية — 50% مقدم فودافون كاش/إنستاباي والباقي عند التسليم</div>
 </div>

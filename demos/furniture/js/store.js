@@ -32,11 +32,11 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
 // Cart: only id/size/color/qty stored; prices always read from config.
 var NS="tpl_"+location.pathname.replace(/[^a-z0-9]/gi,"_")+"_";
-var cart=load(NS+"cart",[]).filter(function(i){return byId[i.id]}).slice(0,50)
-  .map(function(i){return{id:i.id,size:String(i.size||"").slice(0,40),color:String(i.color||"").slice(0,40),qty:Math.min(99,Math.max(1,i.qty|0||1))}});
-var favs=load(NS+"favs",[]).filter(function(id){return byId[id]});
+var cart=(Array.isArray(load(NS+"cart",[]))?load(NS+"cart",[]):[]).filter(function(i){return i&&byId[i.id]}).slice(0,50)
+  .map(function(i){var p=byId[i.id];return{id:i.id,size:(p.sizes||[]).includes(i.size)?i.size:((p.sizes||[])[0]||""),color:(p.colors||[]).includes(i.color)?i.color:((p.colors||[])[0]||""),qty:Math.min(99,Math.max(1,i.qty|0||1))}});
+var favs=Array.from(new Set((Array.isArray(load(NS+"favs",[]))?load(NS+"favs",[]):[]).filter(function(id){return byId[id]})));
 var couponCode=null, current=null, favOnly=false;
-var recent=load(NS+"recent",[]).filter(function(id){return byId[id]}).slice(0,8);
+var recent=Array.from(new Set((Array.isArray(load(NS+"recent",[]))?load(NS+"recent",[]):[]).filter(function(id){return byId[id]}))).slice(0,8);
 
 var cats=["الكل"].concat(Array.from(new Set(C.products.map(function(p){return p.category}))));
 cats.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;$("category").appendChild(o)});
@@ -60,7 +60,7 @@ function render(){
   list.forEach(function(p){
     var card=document.createElement("article");card.className="card reveal in";
     var thumb=document.createElement("div");thumb.className="thumb";
-    var img=document.createElement("img");img.src=p.image;img.alt=p.name;img.loading="lazy";img.onerror=function(){this.onerror=null;this.src=heroP?heroP.image:""};thumb.appendChild(img);
+    var img=document.createElement("img");img.src=p.image;img.alt=p.name;img.loading="lazy";img.decoding="async";img.onerror=function(){this.onerror=null;this.src=heroP?heroP.image:""};thumb.appendChild(img);
     var badges=document.createElement("div");badges.className="badges";
     if(p.oldPrice>p.price){var sb=document.createElement("span");sb.className="badge sale";sb.textContent="خصم "+Math.round((1-p.price/p.oldPrice)*100)+"%";badges.appendChild(sb)}
     if(p.featured){var b=document.createElement("span");b.className="badge";b.textContent="★ الأكثر طلبًا";badges.appendChild(b)}
@@ -110,7 +110,7 @@ function renderRecent(){var sec=$("recent"),g=$("recentGrid");if(!sec||!g)return
   var a=document.createElement("button");a.className="btn primary add-btn";a.textContent="+";a.setAttribute("aria-label","أضف للسلة: "+p.name);
   a.onclick=function(){addToCart(p,(p.sizes||[])[0]||"",(p.colors||[])[0]||"",1);toast("اتضاف للسلة ✓ "+p.name)};
   row.appendChild(v);row.appendChild(a);bd.appendChild(row);card.appendChild(bd);g.appendChild(card)})}
-function openModal(p){current=p;recent=[p.id].concat(recent.filter(function(id){return id!==p.id})).slice(0,8);save(NS+"recent",recent);renderRecent();$("mImg").onerror=function(){this.onerror=null;this.src=heroP?heroP.image:""};$("mImg").src=p.image;$("mImg").alt=p.name;$("mName").textContent=p.name;
+var lastFocus=null;function openModal(p){lastFocus=document.activeElement;current=p;recent=[p.id].concat(recent.filter(function(id){return id!==p.id})).slice(0,8);save(NS+"recent",recent);renderRecent();$("mImg").onerror=function(){this.onerror=null;this.src=heroP?heroP.image:""};$("mImg").src=p.image;$("mImg").alt=p.name;$("mName").textContent=p.name;
   $("mPrice").textContent=money(p.price);if($("mDesc"))$("mDesc").textContent=p.description||"";if($("mMat"))$("mMat").textContent=p.material?"الخامة: "+p.material:"";fillSelect($("mSize"),p.sizes);fillSelect($("mColor"),p.colors);updateModalTotal();
   if($("mFav")){$("mFav").className="fav"+(favs.includes(p.id)?" on":"");$("mFav").setAttribute("aria-pressed",favs.includes(p.id))}
   $("mQty").value=1;$("modal").hidden=false;document.body.style.overflow="hidden";$("modalClose").focus()}
@@ -123,12 +123,13 @@ function addToCart(p,size,color,qty){
   if(ex)ex.qty=Math.min(99,ex.qty+qty);else cart.push({id:p.id,size:size,color:color,qty:qty});
   save(NS+"cart",cart);render();renderCart();
 }
+function govIdx(){var i=parseInt($("gov").value,10);return isNaN(i)||i<0||i>=C.shipping.length?0:i}
 function totals(){
   var sub=cart.reduce(function(s,i){return s+byId[i.id].price*i.qty},0), disc=0;
   if(couponCode&&Object.prototype.hasOwnProperty.call(C.coupons,couponCode)){
     var c=C.coupons[couponCode];disc=c.type==="percent"?Math.round(sub*c.value/100):Math.min(c.value,sub);
   }
-  var ship=cart.length?C.shipping[+$("gov").value||0].cost:0;
+  var ship=cart.length?C.shipping[govIdx()].cost:0;
   if(C.freeShippingOver>0&&sub-disc>=C.freeShippingOver)ship=0;
   return{sub:sub,disc:disc,ship:ship,grand:Math.max(0,sub-disc+ship)};
 }
@@ -143,12 +144,12 @@ function renderCart(){
     var meta=document.createElement("div");meta.className="muted";
     meta.textContent=[i.size,i.color,money(p.price)].filter(Boolean).join(" • ");info.appendChild(meta);
     var q=document.createElement("div");q.className="qty";
-    var minus=document.createElement("button");minus.textContent="−";minus.setAttribute("aria-label","تقليل كمية "+p.name);
+    var minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","تقليل كمية "+p.name);
     minus.onclick=function(){i.qty--;if(i.qty<1)cart.splice(idx,1);save(NS+"cart",cart);render();renderCart()};
     var n=document.createElement("span");n.textContent=" "+i.qty+" ";
-    var plus=document.createElement("button");plus.textContent="+";plus.setAttribute("aria-label","زيادة كمية "+p.name);
+    var plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.setAttribute("aria-label","زيادة كمية "+p.name);
     plus.onclick=function(){i.qty=Math.min(99,i.qty+1);save(NS+"cart",cart);render();renderCart()};
-    q.appendChild(minus);q.appendChild(n);q.appendChild(plus);info.appendChild(q);var lt=document.createElement("div");lt.className="cart-line-total";lt.textContent=money(p.price*i.qty);info.appendChild(lt);var rm=document.createElement("button");rm.className="remove-item";rm.textContent="حذف من السلة";rm.onclick=function(){cart.splice(idx,1);save(NS+"cart",cart);render();renderCart()};info.appendChild(rm);
+    q.appendChild(minus);q.appendChild(n);q.appendChild(plus);info.appendChild(q);var lt=document.createElement("div");lt.className="cart-line-total";lt.textContent=money(p.price*i.qty);info.appendChild(lt);var rm=document.createElement("button");rm.type="button";rm.className="remove-item";rm.textContent="حذف من السلة";rm.onclick=function(){cart.splice(idx,1);save(NS+"cart",cart);render();renderCart()};info.appendChild(rm);
     d.appendChild(info);box.appendChild(d);
   });
   var t=totals();
@@ -164,19 +165,19 @@ function renderCart(){
   $("grandTotal").textContent=money(t.grand);
 }
 $("mAdd").onclick=function(){addToCart(current,$("mSize").value,$("mColor").value,Math.min(99,Math.max(1,+$("mQty").value||1)));closeModal();$("drawer").hidden=false;document.body.style.overflow="hidden";toast("اتضاف للسلة ✓")};
-$("mWa").onclick=function(){
+$("mWa").onclick=function(){if(!current)return;var q=Math.min(99,Math.max(1,parseInt($("mQty").value,10)||1));$("mQty").value=q;
   var msg="طلب من "+C.shopName+":\n"+current.name+
     ($("mSize").value?"\nالمقاس: "+$("mSize").value:"")+
     ($("mColor").value?"\nاللون: "+$("mColor").value:"")+
-    "\nالكمية: "+$("mQty").value+"\nطريقة الدفع: "+payName(payMethod())+"\nالإجمالي: "+money(current.price*(Math.min(99,Math.max(1,+$("mQty").value||1))))+"\n⚠️ الأسعار والإجمالي للمراجعة فقط — المحل يراجع السعر والخصم والشحن ويؤكد الإجمالي النهائي قبل تأكيد الطلب.";
+    "\nالكمية: "+q+"\nطريقة الدفع: "+payName(payMethod())+"\nالإجمالي: "+money(current.price*q)+"\n⚠️ الأسعار والإجمالي للمراجعة فقط — المحل يراجع السعر والخصم والشحن ويؤكد الإجمالي النهائي قبل تأكيد الطلب.";
   openWa(msg);
 };
-function closeModal(){$("modal").hidden=true;document.body.style.overflow=""}function closeDrawer(){$("drawer").hidden=true;document.body.style.overflow=""}
+function closeModal(){if($("modal").hidden)return;$("modal").hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}function closeDrawer(){if($("drawer").hidden)return;$("drawer").hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $("modalClose").onclick=closeModal;
 $("modal").addEventListener("click",function(e){if(e.target===this)closeModal()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();closeDrawer()}});
-$("cartBtn").onclick=function(){renderCart();$("drawer").hidden=false;document.body.style.overflow="hidden";$("drawerClose").focus()};
-if($("orderBarBtn"))$("orderBarBtn").onclick=function(){renderCart();$("drawer").hidden=false;document.body.style.overflow="hidden";$("drawerClose").focus()};
+$("cartBtn").onclick=function(){lastFocus=document.activeElement;renderCart();$("drawer").hidden=false;document.body.style.overflow="hidden";$("drawerClose").focus()};
+if($("orderBarBtn"))$("orderBarBtn").onclick=function(){lastFocus=document.activeElement;renderCart();$("drawer").hidden=false;document.body.style.overflow="hidden";$("drawerClose").focus()};
 if("IntersectionObserver" in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
@@ -184,10 +185,10 @@ if("IntersectionObserver" in window){
 $("drawerClose").onclick=closeDrawer;
 $("favBtn").onclick=function(){favOnly=!favOnly;$("favBtn").setAttribute("aria-pressed",favOnly);render();toast(favOnly?"عرض المفضلة فقط ♥":"عرض كل المنتجات");
   document.getElementById("products").scrollIntoView({behavior:"smooth"})};
-["search","category","sort","priceRange"].forEach(function(id){if($(id))$(id).addEventListener("input",render)});
+["category","sort","priceRange"].forEach(function(id){if($(id))$(id).addEventListener("input",render)});var searchT;if($("search"))$("search").addEventListener("input",function(){clearTimeout(searchT);searchT=setTimeout(render,120)});
 if($("clearFilters"))$("clearFilters").onclick=function(){$("search").value="";$("category").value="الكل";if($("priceRange"))$("priceRange").value="all";$("sort").value="featured";favOnly=false;render()};
 if($("clearRecent"))$("clearRecent").onclick=function(){recent=[];save(NS+"recent",recent);renderRecent()};
-(function(){var end=Date.now()+48*3600*1000;function tick(){var d=Math.max(0,end-Date.now()),h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+(function(){var end=+load(NS+"dealEnd",0);if(!end||end<Date.now()){end=Date.now()+48*3600*1000;save(NS+"dealEnd",end)}function tick(){var d=Math.max(0,end-Date.now()),h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
  if($("cdH"))$("cdH").textContent=String(h).padStart(2,"0");if($("cdM"))$("cdM").textContent=String(m).padStart(2,"0");if($("cdS"))$("cdS").textContent=String(s).padStart(2,"0")}
  tick();setInterval(tick,1000)})();
 if($("toTop")){window.addEventListener("scroll",function(){$("toTop").hidden=window.scrollY<600},{passive:true});$("toTop").onclick=function(){window.scrollTo({top:0,behavior:"smooth"})}}
@@ -201,24 +202,24 @@ $("applyCoupon").onclick=function(){
 $("coupon").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("applyCoupon").click()}});
 $("checkout").addEventListener("submit",function(e){
   e.preventDefault();
-  var name=$("cName").value.trim().slice(0,80),addr=$("cAddress").value.trim().slice(0,200);
-  var phone=$("cPhone").value.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[\s\-().]/g,"").replace(/^\+?20/,"0");
+  var clean=function(v,n){return String(v||"").replace(/[\u0000-\u001F\u007F]+/g," ").replace(/\s+/g," ").trim().slice(0,n)};var name=clean($("cName").value,80),addr=clean($("cAddress").value,200);
+  var phone=$("cPhone").value.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[\s\-().]/g,"").replace(/^(?:\+20|0020|20)/,"0");
   if(!cart.length){$("formErr").textContent="السلة فارغة.";return}
   if(name.length<2){$("formErr").textContent="اكتب الاسم الكامل.";return}
   if(!/^01[0125]\d{8}$/.test(phone)){$("formErr").textContent="رقم هاتف مصري غير صحيح (11 رقم يبدأ بـ 010/011/012/015).";return}
   if(addr.length<5){$("formErr").textContent="اكتب العنوان بالتفصيل.";return}
   $("formErr").textContent="";
-  var t=totals(),gov=C.shipping[+$("gov").value||0].name;
-  var orderId="ORD-"+Math.floor(100000+Math.random()*900000),notes=($("cNotes")?$("cNotes").value.trim().slice(0,250):"");
+  var t=totals(),gov=C.shipping[govIdx()].name;
+  var orderId="ORD-"+Math.floor(100000+Math.random()*900000),notes=($("cNotes")?clean($("cNotes").value,250):"");
   var lines=["طلب جديد من "+C.shopName,"رقم الطلب: "+orderId,"الاسم: "+name,"الهاتف: "+phone,"المنطقة/المكان: "+gov,"العنوان: "+addr,"—"];
   cart.forEach(function(i){var p=byId[i.id];
     lines.push("• "+p.name+([i.size,i.color].filter(Boolean).length?" ("+[i.size,i.color].filter(Boolean).join("، ")+")":"")+" × "+i.qty+" = "+money(p.price*i.qty))});
   lines.push("—","المجموع الفرعي: "+money(t.sub));
   if(t.disc)lines.push("الخصم ("+couponCode+"): −"+money(t.disc));
   if(notes)lines.push("ملاحظات: "+notes);
-  lines.push("التوصيل/الرسوم: "+(t.ship?money(t.ship):"مجاني")+(C.shipping[+$("gov").value||0].time?" ("+C.shipping[+$("gov").value||0].time+")":""),"الإجمالي: "+money(t.grand),"طريقة الدفع: "+payName(payMethod())+(payDetail(payMethod())?" — "+payDetail(payMethod()):""),"⚠️ الأسعار والإجمالي للمراجعة فقط — المحل يراجع السعر والخصم والشحن ويؤكد الإجمالي النهائي قبل تأكيد الطلب.");
+  lines.push("التوصيل/الرسوم: "+(t.ship?money(t.ship):"مجاني")+(C.shipping[govIdx()].time?" ("+C.shipping[govIdx()].time+")":""),"الإجمالي: "+money(t.grand),"طريقة الدفع: "+payName(payMethod())+(payDetail(payMethod())?" — "+payDetail(payMethod()):""),"⚠️ الأسعار والإجمالي للمراجعة فقط — المحل يراجع السعر والخصم والشحن ويؤكد الإجمالي النهائي قبل تأكيد الطلب.");
   var w=openWa(lines.join("\n"));
-  if(w){cart=[];couponCode=null;save(NS+"cart",cart);render();renderCart();closeDrawer()}
+  if(w){toast(isDemoWa?"دي نسخة تجريبية — مفيش طلب اتبعت":"اتفتح واتساب — ابعت الرسالة هناك عشان الطلب يوصل، وسلتك محفوظة لو رجعت")}
   else{$("formErr").textContent="المتصفح حظر نافذة واتساب — اسمح بالنوافذ المنبثقة وحاول تاني. سلتك محفوظة."}
 });
 if($("ctaClose"))$("ctaClose").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var c=$("order-cta");if(c)c.remove();document.body.classList.add("cta-hidden")});
