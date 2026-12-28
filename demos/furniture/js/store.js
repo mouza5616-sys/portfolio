@@ -72,14 +72,7 @@ function render(){
   if(sort==="discount")list.sort(function(a,b){return (b.oldPrice-b.price)-(a.oldPrice-a.price)});
   if(sort==="featured")list.sort(function(a,b){return (b.featured?1:0)-(a.featured?1:0)});
   var grid=$("grid"); grid.textContent="";
-  var groupCats=cat==="الكل"&&!q&&!favOnly&&sort==="featured"&&pr==="all";
-  if(groupCats)list.sort(function(a,b){var ia=CAT_ORDER.indexOf(a.category),ib=CAT_ORDER.indexOf(b.category);
-    return ((ia<0?99:ia)-(ib<0?99:ib))||((b.featured?1:0)-(a.featured?1:0))});
-  var lastCat=null;
   list.forEach(function(p){
-    if(groupCats&&p.category!==lastCat){lastCat=p.category;
-      var hd=document.createElement("h3");hd.className="cat-head";hd.textContent=p.category+" ";
-      var hs=document.createElement("span");hs.textContent="("+catCount(p.category)+" منتج)";hd.appendChild(hs);grid.appendChild(hd)}
     var card=document.createElement("article");card.className="card reveal in";
     var thumb=document.createElement("div");thumb.className="thumb";
     var img=document.createElement("img");img.src=p.image;img.alt=p.name;img.loading="lazy";img.referrerPolicy="no-referrer";img.decoding="async";img.onerror=function(){this.onerror=null;this.src=heroP?heroP.image:""};thumb.appendChild(img);
@@ -276,3 +269,5 @@ if($("ctaClose"))$("ctaClose").addEventListener("click",function(e){e.preventDef
 if($("announceClose"))$("announceClose").addEventListener("click",function(e){e.preventDefault();var a=$("demoAnnounce");if(a)a.remove()});
 render();renderCart();renderRecent();
 })();
+
+;(function(){var b=document.getElementById("browseBtn")||document.querySelector(".hero-cta a[href=\"#products\"]");if(b)b.addEventListener("click",function(){var c=$("category");if(c)c.value="الكل";var q=$("search");if(q)q.value="";favOnly=false;render()})})();

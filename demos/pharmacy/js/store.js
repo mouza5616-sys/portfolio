@@ -233,3 +233,5 @@ $("checkout").addEventListener("submit",function(e){
 if($("ctaClose"))$("ctaClose").onclick=function(){document.body.classList.add("cta-hidden")};
 render();renderCart();
 })();
+
+;(function(){var b=document.getElementById("browseBtn")||document.querySelector(".hero-cta a[href=\"#products\"]");if(b)b.addEventListener("click",function(){var c=$("category");if(c)c.value="الكل";var q=$("search");if(q)q.value="";favOnly=false;render()})})();
