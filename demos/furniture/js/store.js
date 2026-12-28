@@ -71,7 +71,7 @@ C.shipping.forEach(function(g,i){var o=document.createElement("option");o.value=
 function render(){
   var q=norm($("search").value), cat=$("category").value, sort=$("sort").value, pr=$("priceRange")?$("priceRange").value:"all";
   function inRange(p){return pr==="all"||(pr==="under-500"&&p.price<500)||(pr==="500-1000"&&p.price>=500&&p.price<=1000)||(pr==="1000-2000"&&p.price>1000&&p.price<=2000)||(pr==="over-2000"&&p.price>2000)}
-  var list=C.products.filter(function(p){return (!favOnly||favs.includes(p.id))&&(cat==="الكل"||p.category===cat)&&inRange(p)&&(!q||norm(p.name+" "+p.category+" "+(p.material||"")+" "+(p.sizes||[]).join(" ")+" "+(p.colors||[]).join(" ")).includes(q))});
+  var list=C.products.filter(function(p){return (!favOnly||favs.includes(p.id))&&(cat==="الكل"||p.category===cat)&&inRange(p)&&(!q||norm(p.name+" "+p.category+" "+(p.material||"")+" "+(p.description||"")+" "+(p.sizes||[]).join(" ")+" "+(p.colors||[]).join(" ")).includes(q))});
   if($("clearFilters"))$("clearFilters").hidden=!(q||cat!=="الكل"||pr!=="all"||sort!=="featured"||favOnly);
   if(sort==="price-asc")list.sort(function(a,b){return a.price-b.price});
   if(sort==="price-desc")list.sort(function(a,b){return b.price-a.price});
@@ -260,7 +260,7 @@ $("checkout").addEventListener("submit",function(e){
   var t=totals();var plusErr=plusValidate(t,C.shipping[govIdx()]);if(plusErr){$("formErr").textContent=plusErr;return}
   $("formErr").textContent="";
   var gov=C.shipping[govIdx()].name;
-  var orderId="ORD-"+100000+(window.crypto&&crypto.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]%900000:Math.floor(Math.random()*900000)),notes=($("cNotes")?clean($("cNotes").value,250):"");
+  var orderId="ORD-"+(100000+(window.crypto&&crypto.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]%900000:Math.floor(Math.random()*900000))),notes=($("cNotes")?clean($("cNotes").value,250):"");
   var lines=["طلب جديد من "+C.shopName,"رقم الطلب: "+orderId,"الاسم: "+name,"الهاتف: "+phone,"المنطقة/المكان: "+gov,"العنوان: "+addr].concat(plusExtraLines(C.shipping[govIdx()])).concat(["—"]);
   cart.forEach(function(i){var p=byId[i.id];
     lines.push("• "+p.name+([i.size,i.color].filter(Boolean).length?" ("+[i.size,i.color].filter(Boolean).join("، ")+")":"")+" × "+i.qty+" = "+money(unitPrice(p,i.size,i.color)*i.qty));if(i.note)lines.push("   ↳ ملاحظة الصنف: "+i.note)});
@@ -814,7 +814,7 @@ function buildPlus2(){
 }
 buildPlus2();
 
+if($("browseBtn"))$("browseBtn").addEventListener("click",function(){$("category").value="الكل";$("search").value="";if($("priceRange"))$("priceRange").value="all";$("sort").value="featured";favOnly=false;render()});
 render();renderCart();renderRecent();
 })();
 
-;(function(){var b=document.getElementById("browseBtn")||document.querySelector(".hero-cta a[href=\"#products\"]");if(b)b.addEventListener("click",function(){var c=$("category");if(c)c.value="الكل";var q=$("search");if(q)q.value="";favOnly=false;render()})})();
