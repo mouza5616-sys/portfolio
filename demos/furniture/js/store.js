@@ -218,6 +218,7 @@ $("checkout").addEventListener("submit",function(e){
   if(w){cart=[];couponCode=null;save(NS+"cart",cart);render();renderCart();closeDrawer()}
   else{$("formErr").textContent="المتصفح حظر نافذة واتساب — اسمح بالنوافذ المنبثقة وحاول تاني. سلتك محفوظة."}
 });
-if($("ctaClose"))$("ctaClose").onclick=function(){document.body.classList.add("cta-hidden")};
+if($("ctaClose"))$("ctaClose").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var c=$("order-cta");if(c)c.remove();document.body.classList.add("cta-hidden")});
+if($("announceClose"))$("announceClose").addEventListener("click",function(e){e.preventDefault();var a=$("demoAnnounce");if(a)a.remove()});
 render();renderCart();renderRecent();
 })();
