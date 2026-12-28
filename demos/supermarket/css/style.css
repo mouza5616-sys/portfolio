@@ -202,3 +202,5 @@ body.cta-hidden #order-cta{display:none}
  .fav{width:42px;flex-shrink:0}
  .add-btn{flex-basis:42px!important}
 }
+
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}

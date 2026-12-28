@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'self'; media-src 'none'; worker-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <title>إلكترونيات — قالب متجر وطلب واتساب احترافي (تجريبي)</title>
 <meta name="description" content="قالب إلكترونيات عربي RTL احترافي: أجهزة وإكسسوارات بصور وأقسام، سلة، كوبونات، وطلب واتساب بفاتورة جاهزة (بيانات تجريبية).">
 <meta name="robots" content="index,follow">
@@ -131,7 +131,7 @@
     <p><span>الشحن</span><b id="shipping">0</b></p>
     <p class="grand"><span>الإجمالي</span><b id="grandTotal">0</b></p>
   </div>
-  <form id="checkout">
+  <form id="checkout"><input id="cWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
     <input id="cName" required placeholder="الاسم الكامل" autocomplete="name">
     <input id="cPhone" required inputmode="tel" placeholder="رقم الهاتف (واتساب)" autocomplete="tel">
     <input id="cAddress" required placeholder="العنوان بالتفصيل" autocomplete="street-address">

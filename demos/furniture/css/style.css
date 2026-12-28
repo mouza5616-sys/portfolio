@@ -231,3 +231,20 @@ body.cta-hidden #order-cta{display:none}
 #order-cta .cta-close{width:40px;height:40px;font-size:22px;z-index:2}
 
 @media(max-width:480px){.drawer{width:100vw;max-width:100vw;padding:18px 16px}.pay-choose{padding:12px}.pay-choose label{padding:12px 10px;font-size:15px}}
+
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* security-polish: attractive professional finish */
+body{background:linear-gradient(180deg,#fffaf0 0,var(--bg) 420px)}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -120px -180px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.28),transparent 68%);pointer-events:none}
+.hero-media img{box-shadow:0 24px 60px rgba(12,35,64,.22);border:6px solid #fff}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(12,35,64,.16)}
+.card .thumb img{transition:transform .45s ease}
+.card:hover .thumb img{transform:scale(1.05)}
+.btn.primary{background:linear-gradient(135deg,var(--primary),#17406e)}
+.chip.on{background:linear-gradient(135deg,var(--primary),#17406e);color:#fff}
+.section-head h2::after{content:"";display:block;width:64px;height:4px;border-radius:99px;background:var(--accent);margin:10px auto 0}
+.pay-card,.guide-card,.review{box-shadow:0 10px 30px rgba(12,35,64,.08)}
+@media(prefers-reduced-motion:reduce){.card,.card .thumb img{transition:none}.card:hover{transform:none}}
